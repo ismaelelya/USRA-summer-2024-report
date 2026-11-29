@@ -1,0 +1,17 @@
+{
+  "A336106": {
+    "source": "https://oeis.org/A336106/b336106.txt",
+    "snapshot_date": "2026-10-24",
+    "term_comparisons": 26
+  },
+  "A069981": {
+    "source": "https://oeis.org/A069981/b069981.txt",
+    "snapshot_date": "2026-10-24",
+    "term_comparisons": 26
+  },
+  "A069982": {
+    "source": "https://oeis.org/A069982/b069982.txt",
+    "snapshot_date": "2026-10-24",
+    "term_comparisons": 26
+  }
+}

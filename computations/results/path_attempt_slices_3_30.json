@@ -1,0 +1,187 @@
+{
+  "created_utc": "2026-11-29T09:09:05.108141+00:00",
+  "python": "3.13.2",
+  "program_sha256": "25ca8bcc02693bccade7a4f1872daada132f5445163ee029a4b6f54c9659edbc",
+  "coefficient_program_sha256": "f6fe55dacc54f1e7545fa1f354f9bc972a1b1beaac0bef3d137f2c5425dd7a3c",
+  "elapsed_seconds": 13.395779375001439,
+  "mode": "slices",
+  "result": {
+    "status": "all_slices_real_rooted",
+    "range_inclusive": [
+      3,
+      30
+    ],
+    "nonzero_slices": 81828,
+    "rows": [
+      {
+        "n": 3,
+        "nonzero_slices_checked": 2,
+        "zero_slices": 0,
+        "elapsed_seconds": 0.00023962499108165503
+      },
+      {
+        "n": 4,
+        "nonzero_slices_checked": 4,
+        "zero_slices": 0,
+        "elapsed_seconds": 0.00023220900038722903
+      },
+      {
+        "n": 5,
+        "nonzero_slices_checked": 7,
+        "zero_slices": 0,
+        "elapsed_seconds": 0.0007007079984759912
+      },
+      {
+        "n": 6,
+        "nonzero_slices_checked": 11,
+        "zero_slices": 1,
+        "elapsed_seconds": 0.0006554999999934807
+      },
+      {
+        "n": 7,
+        "nonzero_slices_checked": 18,
+        "zero_slices": 1,
+        "elapsed_seconds": 0.0009523750049993396
+      },
+      {
+        "n": 8,
+        "nonzero_slices_checked": 27,
+        "zero_slices": 3,
+        "elapsed_seconds": 0.0016511670110048726
+      },
+      {
+        "n": 9,
+        "nonzero_slices_checked": 42,
+        "zero_slices": 3,
+        "elapsed_seconds": 0.005252458999166265
+      },
+      {
+        "n": 10,
+        "nonzero_slices_checked": 60,
+        "zero_slices": 7,
+        "elapsed_seconds": 0.008961291998275556
+      },
+      {
+        "n": 11,
+        "nonzero_slices_checked": 90,
+        "zero_slices": 7,
+        "elapsed_seconds": 0.01784675000817515
+      },
+      {
+        "n": 12,
+        "nonzero_slices_checked": 125,
+        "zero_slices": 14,
+        "elapsed_seconds": 0.016967916992143728
+      },
+      {
+        "n": 13,
+        "nonzero_slices_checked": 181,
+        "zero_slices": 14,
+        "elapsed_seconds": 0.029245583005831577
+      },
+      {
+        "n": 14,
+        "nonzero_slices_checked": 246,
+        "zero_slices": 26,
+        "elapsed_seconds": 0.045033250004053116
+      },
+      {
+        "n": 15,
+        "nonzero_slices_checked": 347,
+        "zero_slices": 26,
+        "elapsed_seconds": 0.04375708400039002
+      },
+      {
+        "n": 16,
+        "nonzero_slices_checked": 463,
+        "zero_slices": 45,
+        "elapsed_seconds": 0.06370879200403579
+      },
+      {
+        "n": 17,
+        "nonzero_slices_checked": 639,
+        "zero_slices": 45,
+        "elapsed_seconds": 0.11474266600271221
+      },
+      {
+        "n": 18,
+        "nonzero_slices_checked": 840,
+        "zero_slices": 75,
+        "elapsed_seconds": 0.10707912499492522
+      },
+      {
+        "n": 19,
+        "nonzero_slices_checked": 1137,
+        "zero_slices": 75,
+        "elapsed_seconds": 0.15480383300746325
+      },
+      {
+        "n": 20,
+        "nonzero_slices_checked": 1477,
+        "zero_slices": 120,
+        "elapsed_seconds": 0.2625939579884289
+      },
+      {
+        "n": 21,
+        "nonzero_slices_checked": 1967,
+        "zero_slices": 120,
+        "elapsed_seconds": 0.4215755839977646
+      },
+      {
+        "n": 22,
+        "nonzero_slices_checked": 2527,
+        "zero_slices": 187,
+        "elapsed_seconds": 0.34864745900267735
+      },
+      {
+        "n": 23,
+        "nonzero_slices_checked": 3319,
+        "zero_slices": 187,
+        "elapsed_seconds": 0.4928555829974357
+      },
+      {
+        "n": 24,
+        "nonzero_slices_checked": 4224,
+        "zero_slices": 284,
+        "elapsed_seconds": 0.6129625000030501
+      },
+      {
+        "n": 25,
+        "nonzero_slices_checked": 5479,
+        "zero_slices": 284,
+        "elapsed_seconds": 0.8309394579991931
+      },
+      {
+        "n": 26,
+        "nonzero_slices_checked": 6915,
+        "zero_slices": 423,
+        "elapsed_seconds": 0.9291416249907343
+      },
+      {
+        "n": 27,
+        "nonzero_slices_checked": 8873,
+        "zero_slices": 423,
+        "elapsed_seconds": 1.4524636249989271
+      },
+      {
+        "n": 28,
+        "nonzero_slices_checked": 11114,
+        "zero_slices": 618,
+        "elapsed_seconds": 1.6531678750034189
+      },
+      {
+        "n": 29,
+        "nonzero_slices_checked": 14124,
+        "zero_slices": 618,
+        "elapsed_seconds": 2.3670254579919856
+      },
+      {
+        "n": 30,
+        "nonzero_slices_checked": 17570,
+        "zero_slices": 890,
+        "elapsed_seconds": 3.088906000004499
+      }
+    ],
+    "method": "exact rational root isolation of the gamma polynomial, using SymPy intervals; nonnegative coefficients place all real roots at nonpositive values"
+  }
+}

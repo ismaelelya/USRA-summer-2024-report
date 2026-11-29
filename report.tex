@@ -1,0 +1,1648 @@
+\documentclass[12pt]{amsart}   	% use "amsart" instead of "article" for AMSLaTeX format
+\usepackage{geometry}              		% See geometry.pdf to learn the layout options. There are lots.   
+\geometry{
+ letterpaper,
+ %total={6in, 8in},
+ left=20mm,
+ top=20mm,
+ right=30mm,
+ bottom=30mm
+ }              		
+% this package is to upload graphics 
+\usepackage{graphicx}	
+% these three packages load some nice math commands
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{needspace}
+
+% this package allows to add urls
+\usepackage{hyperref}
+
+% this package is for the bibliography
+\usepackage{biblatex}
+\addbibresource{path_chromatic_refs.bib}
+% Theorem Styles
+\theoremstyle{remark}
+\newtheorem{claim}{Claim}[section]
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Newt}{Newt}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Perm}{Perm}
+\newcommand{\NN}{\mathbb{Z}_{\geq0}}
+
+\numberwithin{equation}{section}
+
+
+
+% Keywords command
+\providecommand{\keywords}[1]
+{
+  \small	
+  \textbf{\textit{Keywords---}} #1
+}
+
+
+% this package is to set up double spacing
+%
+
+%\usepackage{setspace}
+
+
+\title{Chromatic Symmetric Functions and Log Concavity}
+\author{Zareen Hyatt and Ismael El Yassini}
+\hypersetup{pdftitle={Chromatic Symmetric Functions and Log Concavity},
+ pdfauthor={Zareen Hyatt and Ismael El Yassini},
+ pdfkeywords={chromatic symmetric functions, log-concavity, Newton polytopes},
+ hidelinks}
+\date{\today}		
+%\pagestyle{empty}				% Activate to display a given date or no date
+
+\begin{document}
+\raggedbottom
+% this will automatically make your title
+% you need an abstract for your expository article
+\begin{abstract}
+We study the monomial coefficients and Newton polytopes of chromatic
+symmetric functions of paths and cycles. For paths, we give an
+inclusion--exclusion formula for the coefficients and prove normalized
+log-concavity for transfers between colours whose multiplicities differ
+by at most one. We also prove the inequality when a colour class has
+maximum size, and for transfers among the other colours of an odd path
+with a fixed class one below maximum size. Two path examples rule out
+real stability and the Lorentzian property as general approaches to
+the inequality. Exact computations verify the path inequalities through
+$50$ vertices. We count the lattice points of the path Newton polytope
+and give two proofs of weak unimodality of the resulting antidiagonals.
+Finally, we prove saturation for cycles and verify it exactly for all
+circular area sequences through six vertices.
+\end{abstract}
+
+% you need keywords 3-5 for your expository article
+\keywords{chromatic symmetric functions, log-concavity, Newton polytopes, paths, cycles}
+\maketitle
+
+% this creates double spacing
+%\doublespacing
+
+\section{Introduction}
+
+A proper colouring of a path can be read from one endpoint to the other
+as a word with no two equal adjacent letters. Fix the number of times
+each colour appears. Two questions then arise. Can we arrange the
+colours to obtain a proper colouring? If so, how many arrangements are
+there? The chromatic symmetric function records both answers. The
+exponent of a monomial records the colour multiplicities, and its
+coefficient counts the proper colourings with those multiplicities.
+
+For the first question, Matherne, Morales, and Selover show that the
+colouring weights of a Dyck-path graph are all the lattice points of a
+permutahedron \cite{MMS_paper}. For $P_n$, this means that a nonnegative integer vector
+$(\alpha_1,\ldots,\alpha_m)$ of total $n$ occurs exactly when every
+coordinate is at most $\lceil n/2\rceil$. We use this bound to count
+the lattice points, distinguish ordered weights from their partition
+representatives, and prove several integer-sequence identities.
+We also prove that the counts along each antidiagonal $n+m=s$ weakly
+increase and then weakly decrease. One proof counts binary words, and
+the other starts from the closed binomial formula. Both use the same
+exact certificate for the small cases.
+
+For the second question, let $c_G(\alpha)$ count the proper colourings
+with ordered multiplicities $\alpha$. We compare $c_G(\alpha)$ with the
+coefficients at $\alpha+\varepsilon_i-\varepsilon_j$ and
+$\alpha-\varepsilon_i+\varepsilon_j$, where $\varepsilon_i$ denotes the
+$i$th standard basis vector. We ask for log-concavity along these
+transfers, both for $c_G(\alpha)$ and for
+$d_G(\alpha)=c_G(\alpha)/\binom{n}{\alpha}$. The latter is the fraction
+of arrangements with multiplicities $\alpha$ that are proper. Its
+log-concavity implies the ordinary coefficient inequality.
+
+Our approach is to place some colours first and then count the
+remaining arrangements. Fixing all but two colours leaves disjoint
+paths that must be coloured alternately. This gives a positive
+expansion of the two-colour slice and proves the normalized inequality
+when the two varying multiplicities differ by at most one. Fixing
+one colour instead leads to a count by gaps. It gives explicit
+formulas when that colour class has maximum size and also when an
+odd path has a fixed class one below maximum size. In the latter
+case the formula proves the inequality for transfers among the
+other colours. For arbitrary multiplicities, inclusion--exclusion
+and a generating-function recurrence give independent ways to
+compute coefficients. The exact checks cover all paths through
+$50$ vertices, with longer ranges when the number of colours is fixed.
+
+The Lorentzian property implies the normalized coefficient inequality.
+Matherne, Morales, and Selover prove this property for abelian Dyck paths,
+and Liu and Vinzant give a counterexample to the extension to all
+Dyck paths \cite[Appendix A]{MMS_update}. We give a path example as well:
+the chromatic symmetric function of $P_{13}$ in three variables has a
+quadratic derivative with two positive Hessian eigenvalues. We also
+exhibit a failure of real stability for $P_7$. These examples concern
+the stronger polynomial properties.
+
+Section~\ref{sec:lattice-count} treats the lattice-point counts, and
+Section~\ref{conj_results_section} treats the path coefficients.
+We then extend the maximal-class argument to cycles, prove saturation
+for cycles, and use exact arithmetic to check saturation for every
+circular area sequence through six vertices. The accompanying
+SageMath notebooks and Python programs reproduce the computations.
+
+\section{Background}
+
+\subsection{Basic Terminology}
+
+We begin by introducing the notation and basic definitions needed in this
+report. We write $[m]=\{1,\ldots,m\}$ and $\NN=\mathbb{Z}_{\geq0}$.
+A partition $\lambda\vdash n$ is a weakly decreasing list of positive integers
+whose sum is $n$. We denote its number of parts by $\ell(\lambda)$.
+A weak composition $\alpha\in\NN^m$ is an ordered vector of nonnegative
+integers, and we write $|\alpha|=\sum_i\alpha_i$.
+When we need a fixed number of coordinates, we append zeros to a partition.
+
+\begin{definition}[Symmetric Function]
+   A polynomial $f\in\mathbb{Q}[x_1,\ldots,x_m]$ is \textit{symmetric} if
+   \[f(x_1,\ldots,x_m)=f(x_{\sigma(1)},\ldots,x_{\sigma(m)})
+     \qquad(\sigma\in S_m).\]
+   A symmetric function is a formal power series of bounded degree in countably
+   many variables, invariant under every permutation moving finitely many variables.
+   Setting $x_{m+1}=x_{m+2}=\cdots=0$ gives its specialization to $m$ variables.
+\end{definition}
+
+See \cite[Chapter 7]{stanley_book} for more details.
+
+\begin{example}
+    \label{symfct}
+    For example, let $f\in\mathbb{Q}[x_1,x_2]$ be given by
+    $$f(x_1, x_2) = x_1^2 + x_1x_2 + x_2^2 = f(x_2, x_1)$$
+    Then $f$ is a symmetric polynomial: interchanging its two variables leaves it unchanged.
+        
+\end{example}
+\medskip
+
+We can write a symmetric function in several bases. We introduce the ones
+that will be used below and illustrate them with the same polynomial from
+Example~\ref{symfct}. For further details, see \cite{stanley_book}.
+
+\medskip
+\medskip
+
+\begin{definition}[Monomial Basis of Symmetric Functions]
+    The \textit{monomial basis} of symmetric functions $m_\lambda$ is defined as follows
+    $$m_\lambda(\textbf{x}) = \sum_{\alpha \sim \lambda} \textbf{x}^\alpha$$
+    where $\alpha$ ranges over the distinct rearrangements of $\lambda$ padded
+    with zeros to $m$ coordinates. This specialization is zero if $\ell(\lambda)>m$.
+    The nonzero $m_\lambda(x_1,\ldots,x_m)$ form a basis for symmetric
+    polynomials in each fixed homogeneous degree.
+\end{definition}
+
+\begin{example}
+    $$m_1(x_1, x_2) = x_1 + x_2$$
+    
+    $$m_{21}(x_1, x_2, x_3) = x_1^2 x_2 + x_1^2 x_3 + x_2^2x_1 + x_2^2x_3 + x_3^2x_1 + x_3^2x_2$$
+
+    Thus $m_\lambda$ sums every distinct monomial on the chosen variables with
+    exponent partition $\lambda$. When the variables are understood, we simply write $m_\lambda$.
+\end{example}
+
+\begin{example}
+    
+    Returning to Example~\ref{symfct}, we can write $f$ in the monomial basis as
+
+    \[f(x_1,x_2)=m_2+m_{11}.\]
+    
+\end{example}
+
+\medskip
+
+%\textbf{Elementary Basis of Symmetric Functions}
+
+\begin{definition}[Elementary Basis of Symmetric Functions]
+    The \textit{elementary basis} of symmetric functions $e_\lambda$, with $\lambda = (\lambda_1, \lambda_2, ..., \lambda_l)$ is defined as follows:
+    $$e_\lambda = e_{\lambda_1}e_{\lambda_2}...e_{\lambda_l}$$
+    and
+    $$e_k(x_1,\ldots,x_m)=\sum_{1\leq i_1<\cdots<i_k\leq m}
+      x_{i_1}\cdots x_{i_k}=m_{1^k}(x_1,\ldots,x_m),\qquad e_0=1.$$
+\end{definition}
+
+\begin{example}
+    $$e_k = m_{1^k}$$
+
+    $$e_1(x_1, x_2, ...) = x_1 + x_2 + ...$$
+
+    $$e_{31}(x_1,x_2,x_3)=(x_1x_2x_3)(x_1+x_2+x_3)
+      =x_1^2x_2x_3+x_1x_2^2x_3+x_1x_2x_3^2.$$
+\end{example}
+
+\begin{example}
+    In the elementary basis, the polynomial in Example~\ref{symfct} becomes
+    $$f(x_1, x_2) = e_{11} - e_2$$
+\end{example}
+
+
+\medskip
+
+\begin{definition}[Powersum Basis of Symmetric Functions]
+    The \textit{powersum basis} of symmetric functions with $\lambda = (\lambda_1, \lambda_2, ..., \lambda_l)$ is given by:
+    $$p_\lambda = p_{\lambda_1} p_{\lambda_2} ... = \prod_i p_{\lambda_i}$$
+
+    and 
+
+    $$p_k = x_1^k +x_2^k + ... =  \sum_i x_i^k$$
+\end{definition}
+
+\begin{example}
+    $$p_1 = x_1 + x_2 + ...$$
+    $$p_5 = x_1^5 + x_2^5 + ...$$
+    $$p_{51}(x_1,x_2)=(x_1^5+x_2^5)(x_1+x_2)
+      =x_1^6+x_1^5x_2+x_1x_2^5+x_2^6.$$
+\end{example}
+
+\begin{example}
+    In the powersum basis, Example~\ref{symfct} gives
+    $$f(x_1,x_2)=\frac{p_{11}+p_2}{2}.$$
+\end{example}
+    
+
+\medskip
+
+\begin{definition}[Schur basis of Symmetric functions]
+    Let $\lambda$ be a partition. A \textit{semistandard (Young) tableau of shape $\lambda$} is an array $T = (T_{ij})$ of shape $\lambda$ (i.e. $1 \leq i \leq l(\lambda)$, $1 \leq j \leq \lambda_i$) that is weakly increasing in every row and strictly increasing in every column. The \textit{size} of an SSYT is the number of entries. 
+\end{definition}
+
+\begin{example}
+\label{SSYT}
+    One example of an SSYT given by $\lambda = (3221)$ is
+    % Semistandard Young Tableau of shape (3, 2, 2, 1)
+    \[
+    \begin{tikzpicture}[baseline=(current bounding box.center),x=1.6em,y=1.6em]
+      \foreach \x/\y/\entry in {0/0/1,1/0/2,2/0/4,0/1/3,1/1/5,0/2/4,1/2/6,0/3/7}{
+        \draw (\x,-\y) rectangle ++(1,-1);
+        \node at (\x+.5,-\y-.5) {$\entry$};
+      }
+    \end{tikzpicture}
+    \]
+
+\end{example}
+
+\begin{definition}
+    The \textit{Schur basis} of symmetric functions is defined by:
+    $$s_\lambda = \sum_{T \in SSYT(\lambda)} \textbf{x}^T$$
+    where $SSYT(\lambda)$ denotes all semistandard Young tableaux of shape
+    $\lambda$, and $\mathbf{x}^T=\prod_{(i,j)\in\lambda}x_{T_{ij}}$.
+    For $m$ variables, entries are restricted to $[m]$.
+\end{definition}
+
+\begin{example}
+    The monomial $\textbf{x}^T$ associated with the SSYT in
+    Example~\ref{SSYT} is
+    \[\mathbf{x}^T=x_1x_2x_3x_4^2x_5x_6x_7.\]
+    The exponent of $x_i$ counts the entries equal to $i$.
+\end{example}
+
+\begin{example}
+    Finally, in the Schur basis, Example~\ref{symfct} gives
+    $$f(x_1, x_2) = s_2$$
+\end{example}
+
+\medskip
+
+%\textbf{A note on Graphs}
+
+\subsection{Chromatic Symmetric Functions}
+
+Before defining the chromatic symmetric function, we recall the notion of a
+proper colouring of a graph.
+
+\begin{definition}
+    A \textit{proper graph colouring} of a graph $G=(V,E)$ is a mapping
+    $\kappa:V\to\mathbb{Z}_{>0}$ such that adjacent vertices receive different colours.
+\end{definition}
+
+Unless stated otherwise, we work with finite simple graphs. Thus our graphs
+are undirected and have no loops or multiple edges. Directions and repeated
+edges do not change the proper-colouring condition, while a loop prevents
+any proper colouring.
+
+
+
+Stanley introduced the chromatic symmetric function in 1995 as a
+generalization of the chromatic polynomial \cite{stanley_csf_paper}.
+It records not only how many proper colourings there are, but also how often
+each colour is used. We will use the abbreviation CSF when the meaning is clear.
+
+\begin{definition}
+    The \textit{chromatic symmetric function} of a graph G = (V, E) is defined as
+    \[X_G(\mathbf{x})=\sum_{\kappa\text{ proper}}\prod_{v\in V}x_{\kappa(v)}.\]
+    Its specialization $X_G^{(m)}=X_G(x_1,\ldots,x_m)$ sums colourings with
+    colours in $[m]$. It is homogeneous of degree $|V|$.
+    
+\end{definition}
+
+\begin{example}
+\label{P4_eg}
+    \begin{figure}
+\centering
+\includegraphics[]{figures/path4.pdf}
+    \caption{$P_4$}
+    \label{fig: path_4}
+\end{figure}
+
+ Looking at Figure~\ref{fig: path_4}, we can find the CSF of $P_4$ by considering how many ways it can be properly coloured.
+ \[X_{P_4}=24m_{1111}+6m_{211}+2m_{22}.\]
+Here the partition indexing each monomial symmetric function describes how
+often the colours occur. For example, the coefficient $6$ of $m_{211}$ counts
+the proper colourings with one specified colour used twice and two other
+specified colours used once. This is why the monomial basis is useful for
+our counting problem.
+\end{example}
+
+We write
+\begin{equation}\label{eq:coefficient-convention}
+ X_G=\sum_{\lambda\vdash n}c_G(\lambda)m_\lambda,
+ \qquad c_G(\alpha)=[\mathbf{x}^{\alpha}]X_G^{(m)}.
+\end{equation}
+Thus $c_G(\alpha)=c_G(\operatorname{sort}(\alpha))$ for $|\alpha|=n$.
+We set it to zero for a negative coordinate or a total different from $n$.
+When the graph is fixed, we will also write $c_\lambda$ for $c_G(\lambda)$.
+We use the same shorthand $c_\alpha$ for an ordered
+vector. In an expression such as $c_{\lambda+\varepsilon_i-\varepsilon_j}$,
+we first shift the padded vector and then sort it to evaluate the coefficient.
+A stable partition of type $\lambda$ is a partition of $V$ into independent sets
+of sizes $\lambda$. If $r_s(\lambda)$ is the number of parts equal to $s$, then
+\cite[Proposition 2.4]{stanley_csf_paper} gives
+\[c_G(\lambda)=\#\{\text{stable partitions of type }\lambda\}
+                  \prod_{s\geq1}r_s(\lambda)!.\]
+The factorials assign distinct named colours to blocks of the same size.
+We call $X_G$ \textit{e-positive} if its elementary coefficients are nonnegative.
+Paths and cycles provide examples, as the following formulas show.
+
+\subsection{Stanley's results on cycles and paths}
+
+We now recall Stanley's formulas for paths and cycles
+\cite{stanley_csf_paper}. The first formula expresses the CSF in the powersum
+basis. The next two give generating functions from which elementary
+positivity follows.
+
+\begin{theorem}[{Stanley \cite[Theorem 2.5]{stanley_csf_paper}}]
+    $$X_G = \sum_{S \subset E} (-1)^{\#S} p_{\lambda(S)}$$
+    where $\lambda(S)$ is the partition whose parts are equal to the vertex sizes of the connected components of the spanning subgraph of $G$ with edge set $S$.
+\end{theorem}
+
+\begin{theorem}[{Stanley \cite[Prop. 5.3 ]{stanley_csf_paper}}]\label{thm:path-series}
+    \begin{align*}
+    \sum_{n=0}^\infty X_{P_n}t^n &= \frac{1}{1-p_1t + p_2t^2 -...}\\
+    &= \frac{\sum_{i \geq 0} e_it^i}{1-\sum_{i \geq 1}(i-1)e_it^i}
+    \end{align*}
+    Hence $P_d$ is $e$-positive.
+\end{theorem}
+
+
+
+\begin{theorem}[{Stanley \cite[Proposition 5.4]{stanley_csf_paper}}]\label{thm:cycle-series}
+    For simple cycles $C_n$, $n\geq3$, we have
+    \[\sum_{n\geq3}X_{C_n}t^n=
+      \frac{\sum_{i\geq2}i(i-1)e_it^i}{1-\sum_{i\geq2}(i-1)e_it^i}
+      -2e_2t^2.\]
+    In particular, every $C_n$ is e-positive.
+\end{theorem}
+Stanley's series begins at $n=2$, treating $C_2$ as a double edge, whose
+chromatic symmetric function is $2e_2$. The subtraction above lets us use only
+simple cycles. We take $P_0$ to be the empty graph, with $X_{P_0}=1$.
+
+\subsection{Dyck-path graphs and coefficient log-concavity}
+\label{sec:dyck}
+
+We first describe the graph family considered by Matherne, Morales, and
+Selover. A Dyck path of semilength $n$ goes from $(0,0)$ to $(n,n)$ using
+north and east unit steps and stays weakly above $y=x$. For each $i$, let
+$h(i)$ be the height of the $i$th east step. Then $i\leq h(i)\leq n$ and
+$h$ is weakly increasing. Conversely, a function satisfying these conditions
+determines a Dyck path. We associate to it the graph $G(h)$ on $[n]$ with
+edges given by
+\[\{i,j\}\in E(G(h))\quad\Longleftrightarrow\quad i<j\leq h(i).
+\]
+These graphs are the naturally labelled unit interval graphs, also called
+indifference graphs. For example, $h=(2,3,3)$ gives the edges $\{1,2\}$ and
+$\{2,3\}$, so its graph is $P_3$. Taking $h=(3,3,3)$ instead gives $K_3$.
+The first example is shown in Figure~\ref{fig:dyck-example}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.68]
+ \draw[step=1,gray!30,very thin] (0,0) grid (3,3);
+ \draw[dashed,gray] (0,0)--(3,3);
+ \draw[very thick,blue] (0,0)--(0,2)--(1,2)--(1,3)--(3,3);
+ \node[below] at (0,0) {$(0,0)$};
+ \node[above] at (3,3) {$(3,3)$};
+ \node at (5,1.5) {$\longleftrightarrow$};
+ \foreach \i in {1,2,3} {
+  \node[circle,fill,inner sep=2pt,label=below:$\i$] (v\i) at (5+\i,1.5) {};
+ }
+ \draw[thick] (v1)--(v2)--(v3);
+\end{tikzpicture}
+\caption{The path with east-step heights $h=(2,3,3)$ and its graph $P_3$.}
+\label{fig:dyck-example}
+\end{figure}
+
+Matherne, Morales, and Selover prove that $X_{G(h)}^{(m)}$ is SNP and its Newton
+ polytope is the permutahedron of the greedy-colouring weight
+ \cite[Theorem 4.1]{MMS_paper}; we define these notions in Section~\ref{sec:newton}.
+They also prove that $X_{G(h)}^{(m)}$ is Lorentzian when $G(h)$ is co-bipartite,
+ that is, when its vertices can be partitioned into two cliques
+ \cite[Theorem 6.8]{MMS_paper}. Such Dyck paths are called abelian.
+The proof uses Ferrers-board rook numbers and real-rooted hit polynomials.
+
+We now introduce the coefficient inequalities that we will study. Recall that
+a nonnegative sequence
+$(a_0,\ldots,a_N)$ is log-concave if $a_i^2\geq a_{i-1}a_{i+1}$ for
+$1\leq i<N$. Huh proves this for the \emph{absolute values} of the coefficients
+ of the chromatic polynomial \cite[Corollary 2.7]{Huh_paper}.
+For the coefficients of a symmetric function, we need a multivariate version
+of this comparison. We fix two colours and transfer one occurrence from one
+to the other, in both directions. We write $\varepsilon_i$ for the $i$th standard
+basis vector; this avoids confusion with the elementary symmetric function $e_i$.
+
+\begin{definition}\label{def:root-lc}
+For a graph on $n$ vertices define
+\[d_G(\alpha)=\frac{c_G(\alpha)}{\binom{n}{\alpha_1,\ldots,\alpha_m}}
+ =\frac{\alpha_1!\cdots\alpha_m!}{n!}\,c_G(\alpha)
+ \qquad(\alpha\in\NN^m,\ |\alpha|=n),\]
+and set $d_G(\alpha)=0$ outside this domain.
+The ordinary root-direction inequality is
+\begin{equation}\label{eq: conj log concavity}
+ c_G(\alpha)^2\geq
+ c_G(\alpha+\varepsilon_i-\varepsilon_j)
+ c_G(\alpha-\varepsilon_i+\varepsilon_j).
+\end{equation}
+The normalized root-direction inequality is the same inequality with $c_G$
+replaced by $d_G$. When $G$ is fixed, we also use the notation $d_\lambda=d_G(\lambda)$.
+\end{definition}
+Both transfers are performed before sorting. Zeros may be appended to
+$\alpha$, and an invalid transfer contributes zero. Equal indices give equality.
+For $i\neq j$ with $\alpha_i,\alpha_j>0$, the normalized inequality is equivalent to
+\begin{equation}\label{eq:normalized-root}
+ c_G(\alpha)^2\alpha_i\alpha_j\geq
+ c_G(\alpha+\varepsilon_i-\varepsilon_j)
+ c_G(\alpha-\varepsilon_i+\varepsilon_j)
+ (\alpha_i+1)(\alpha_j+1).
+\end{equation}
+Since $\alpha_i\alpha_j\leq(\alpha_i+1)(\alpha_j+1)$, this implies
+\eqref{eq: conj log concavity}. Thus proving the normalized inequality also
+proves the ordinary one. We use this normalization throughout our computations.
+
+For context, a homogeneous polynomial $f$ of degree $n\geq2$ with nonnegative
+ coefficients is Lorentzian if its support is M-convex and the Hessian of each
+ partial derivative $\partial^\gamma f$, $|\gamma|=n-2$, has at most one positive
+ eigenvalue \cite[Theorem 2.25]{branden_huh}.
+Here M-convexity means that for support vectors $u,v$ and any $i$ with $u_i>v_i$,
+ there is a $j$ with $u_j<v_j$ such that both
+ $u-\varepsilon_i+\varepsilon_j$ and $v+\varepsilon_i-\varepsilon_j$ lie in the support.
+Lorentzian polynomials satisfy~\eqref{eq:normalized-root}
+\cite[Proposition 4.4]{branden_huh}. The converse does not follow from this
+coefficient comparison: the Hessian condition is an additional requirement.
+
+MMS originally conjectured the Lorentzian property for every Dyck-path graph.
+Liu and Vinzant gave an eight-vertex counterexample, recorded in the later
+version of the paper \cite[Appendix A]{MMS_update}. It also refutes the variant
+obtained by dividing each monomial coefficient by $\alpha!$. We note that this
+operation differs from multiplying by $\alpha!/n!$ in the definition of $d_G$.
+Our notebook reproduces the counterexample by computing a Hessian with two
+positive eigenvalues. The path coefficient question can still be considered
+separately, and we state it as follows.
+
+\begin{conjecture}[Path coefficient inequalities]\label{MMS_conj}
+Let $n,m\geq1$ and write
+\[X_{P_n}=\sum_{\lambda\vdash n}c_\lambda m_\lambda.\]
+For every partition $\lambda\vdash n$ with $\ell(\lambda)\leq m$, append zeros
+to obtain $m$ coordinates. Then, for all $i,j\in[m]$, we have
+\[
+ d_\lambda^2\geq
+ d_{\lambda+\varepsilon_i-\varepsilon_j}
+ d_{\lambda-\varepsilon_i+\varepsilon_j}.
+\]
+Here $d_\lambda=c_\lambda/\binom{n}{\lambda}$ and the shifts use the convention
+in Definition~\ref{def:root-lc}. Equivalently, \eqref{eq:normalized-root}
+holds for $G=P_n$. In particular, the ordinary inequality
+\eqref{eq: conj log concavity} also holds.
+\end{conjecture}
+By symmetry, this statement for partitions also covers every ordered
+multiplicity vector. In Section~\ref{conj_results_section}, we prove it
+in several cases and verify it exactly for all $n\leq50$.
+For example, at $\alpha=(2,1,1,0)$ in $P_4$, transfers between the two
+ singleton colours compare $6^2$ with $2\cdot2$; transfers involving a third
+ occurrence of the first colour give a zero factor.
+
+\subsection{Circular unit digraphs}
+\label{CPFsec}
+
+We next introduce the circular family. It contains cycle graphs, but also
+many other graphs. We use the incoming-area convention below, which is
+obtained from the convention of Alexandersson and Panova
+\cite[Definition 2]{alexandersson_panova} by reversing the vertex order and arcs.
+
+\begin{definition}\label{def:circular}
+A circular area sequence of length $n\geq1$ is an integer vector
+$a=(a_1,\ldots,a_n)$ such that
+\[0\leq a_i\leq n-1,\qquad a_{i+1}\leq a_i+1\quad(i\bmod n).
+\]
+The circular unit digraph $\Gamma(a)$ has vertex set $[n]$ and arcs
+\[(i-r)\bmod n\ \longrightarrow\ i\qquad(1\leq r\leq a_i),\]
+where residues are represented in $[n]$. Write $H(a)$ for its underlying
+ simple undirected graph. Throughout this report its chromatic symmetric
+ function means $X_{H(a)}$.
+\end{definition}
+In particular, the condition at the end of the sequence is
+$a_1\leq a_n+1$. We keep every vertex in $[n]$, even if it is incident to
+no arc.
+Alexandersson--Panova use forward outgoing arcs and the inequality
+$b_i-1\leq b_{i+1}$. Reversing vertex order and all arcs changes their
+ sequence to our incoming sequence and preserves the underlying graph.
+
+If $a_1=0$, admissibility implies $a_i\leq i-1$ and there is no wrapping arc.
+The quantities $i-a_i$ are weakly increasing, so the edges form an ordinary
+ Dyck-path graph; conversely every such graph has this incoming-area encoding.
+For example, $a=(0,1,\ldots,1)$ gives $P_n$, whereas $a=(1,\ldots,1)$ gives
+$C_n$ for $n\geq3$. The all-zero vector gives the edgeless graph and the
+ constant vector $n-1$ gives $K_n$.
+
+We also recall two developments concerning elementary positivity. Hikita's proof
+ settles the Stanley--Stembridge elementary-positivity conjecture for
+ incomparability graphs of $(3+1)$-free posets
+ \cite[Corollary 1.8]{hikita}. A preprint of Vailaya proves elementary
+ positivity for proper circular-arc graphs \cite[Theorem 21]{vailaya}.
+These results concern elementary coefficients. They do not establish the
+monomial coefficient inequalities in Conjecture~\ref{MMS_conj} or saturation
+for the circular family.
+
+\subsection{Newton polytopes and saturation}
+\label{sec:newton}
+
+We now give the geometric definitions needed for our lattice-point count.
+\begin{definition}\label{def:snp}
+For $f\in\mathbb{Q}[x_1,\ldots,x_m]$, let
+\[\supp(f)=\{\alpha\in\NN^m:[\mathbf{x}^\alpha]f\neq0\},\qquad
+ \Newt(f)=\operatorname{conv}(\supp(f))\subset\mathbb{R}^m.
+\]
+We say $f$ has a saturated Newton polytope (SNP) if
+$\supp(f)=\Newt(f)\cap\mathbb{Z}^m$. We set $\Newt(0)=\varnothing$.
+For a partition $\lambda$ of length at most $m$, the permutahedron
+$\Perm_m(\lambda)$ is the convex hull of the distinct permutations of $\lambda$
+ padded with zeros. We set it to the empty set if $\ell(\lambda)>m$.
+\end{definition}
+For a homogeneous polynomial of degree $n$, all exponent vectors lie in
+the hyperplane $\sum_i x_i=n$, and we use the lattice $\mathbb{Z}^m$.
+For a CSF, the support tells us which colour multiplicities are possible.
+It does not count how many colourings have each multiplicity.
+
+For partitions of the same integer, we write $\mu\preceq\lambda$ if $\mu$
+is dominated by $\lambda$. This means that
+$\sum_{i=1}^r\mu_i\leq\sum_{i=1}^r\lambda_i$ for all $r$, with equal total.
+Rado's theorem describes $\Perm_m(\lambda)$ by the corresponding subset-sum
+ inequalities \cite{rado}. For integer vectors this gives
+\begin{equation}\label{eq:rado}
+ \Perm_m(\lambda)\cap\mathbb{Z}^m
+ =\{\alpha\in\NN^m:|\alpha|=|\lambda|,
+                    \operatorname{sort}(\alpha)\preceq\lambda\}.
+\end{equation}
+The nonnegativity inequalities follow from the complementary subset inequalities.
+Schur polynomials have exactly this support: their monomial coefficients are
+ Kostka numbers, positive precisely for dominated weights
+ \cite[Theorem 2.1]{MMS_paper}.
+
+\begin{theorem}[Matherne--Morales--Selover]\label{thm:path-support}
+For $n,m\geq1$, put $h=\lfloor(n+1)/2\rfloor=\lceil n/2\rceil$. Then
+\begin{align*}
+ \Newt(X_{P_n}^{(m)})&=\Perm_m(h,n-h),\\
+ \supp(X_{P_n}^{(m)})&=\{\alpha\in\NN^m:|\alpha|=n,\ \alpha_i\leq h\}.
+\end{align*}
+In particular $X_{P_n}^{(m)}$ is SNP.
+\end{theorem}
+This is the path specialization of \cite[Theorem 4.1]{MMS_paper}.
+The alternating colouring has greedy weight $(h,n-h)$, with a zero part omitted.
+Rado's inequalities for this weight reduce to the displayed bounds: the
+ one-coordinate bound is $h$, and every subset with at least two coordinates
+ has bound $n$. The theorem includes vanishing specializations with too few colours.
+Thus path saturation is already established by the MMS theorem.
+
+To use such a description, we need to keep track of two steps. First, a
+dominant colouring and an upper bound on all colouring weights may identify
+the Newton polytope with a permutahedron. We must then show that every lattice
+point of this polytope occurs in the support. This second step is what proves
+saturation. We will use both steps in the cycle argument.
+
+\section{Results}
+
+\subsection{Polytope results: lattice points and sequences}
+\label{sec:lattice-count}
+
+In this section, we use Theorem~\ref{thm:path-support} to count the lattice
+points of the path Newton polytope. Each point is an ordered vector of colour
+multiplicities. Several such vectors can give the same partition after
+sorting, so we will consider the partition count separately.
+
+\begin{theorem}\label{thm:lattice-count}
+For $n,m\geq1$, let $h=\lfloor(n+1)/2\rfloor$ and let $a_{n,m}$ be the number of
+ lattice points of $\Newt(X_{P_n}^{(m)})$. Then
+\begin{align}
+ a_{n,m}&=[z^n](1+z+\cdots+z^h)^m,\label{eq:bounded-compositions}\\
+ &=\binom{n+m-1}{m-1}-m\binom{n-h+m-2}{m-1}.\label{eq:lattice-binomial}
+\end{align}
+We set $a_{0,m}=1$. In~\eqref{eq:lattice-binomial}, a binomial coefficient is
+ zero if its upper index is negative or smaller than its lower index.
+\end{theorem}
+\begin{proof}
+We recall from Theorem~\ref{thm:path-support} that the lattice points are
+exactly the ordered vectors $\alpha\in\NN^m$ with total $n$ and each coordinate
+at most $h$. In the product $(1+z+\cdots+z^h)^m$, choosing $z^{\alpha_i}$
+from the $i$th factor specifies the $i$th coordinate. Hence the coefficient
+of $z^n$ counts precisely these vectors, which proves
+\eqref{eq:bounded-compositions}.
+
+To obtain the second formula, we first ignore the upper bound. There are
+$\binom{n+m-1}{m-1}$ weak compositions of $n$ into $m$ parts.
+For a fixed coordinate greater than $h$, subtracting $h+1$ gives
+$\binom{n-h+m-2}{m-1}$ vectors. We have $m$ choices of this coordinate.
+Moreover, two coordinates cannot both exceed $h$, since $2(h+1)>n$.
+Subtracting these disjoint forbidden cases gives
+\eqref{eq:lattice-binomial}. If there are too few colours for a proper
+colouring, the same formulas give zero, as required.
+\end{proof}
+
+We now count the partitions represented in the support. Let $b_n$ denote
+this number, with $b_0=1$. By the same support theorem, we have
+\begin{equation}\label{eq:partition-count}
+ b_n=\#\{\lambda\vdash n:\lambda_1\leq\lceil n/2\rceil\}
+     =[z^n]\prod_{j=1}^{\lceil n/2\rceil}(1-z^j)^{-1}.
+\end{equation}
+For fixed $m$, sorting the exponent vectors instead gives the orbit formula
+\begin{equation}\label{eq:orbit-count}
+ a_{n,m}=\sum_{\substack{\lambda\vdash n,\ \ell(\lambda)\leq m\\
+                           \lambda_1\leq\lceil n/2\rceil}}
+ \frac{m!}{(m-\ell(\lambda))!\prod_{s\geq1}r_s(\lambda)!}.
+\end{equation}
+For a fixed partition, the summand counts its distinct rearrangements in
+$m$ coordinates. The denominator accounts for repeated positive parts and
+the appended zeros. Thus $a_{n,m}$ counts each ordered vector, whereas
+$b_n$ counts each partition once.
+
+\begin{proposition}\label{prop:sequence-identities}
+The sequence $b_n$, indexed from $n=0$, is OEIS A336106.
+For all $n\geq0$, with the entries indexed as in the OEIS,
+\begin{align*}
+ a_{n,3}&=\mathrm{A069981}(n+3),\\
+ a_{n,4}&=\begin{cases}
+  \mathrm{A069982}(n+4),&n\text{ odd},\\
+  \mathrm{A069982}(n+4)-4\binom{r+1}{2},&n=2r.
+ \end{cases}
+\end{align*}
+\end{proposition}
+\begin{proof}
+We first consider A336106. It counts partitions whose largest part is at
+most one plus the sum of the other parts. Since the total is $n$, this
+condition is $2\lambda_1\leq n+1$, or equivalently
+$\lambda_1\leq\lfloor(n+1)/2\rfloor$. This proves the first identification.
+
+For the other two identities, let $\beta_i=\alpha_i+1$.
+Then $\beta$ has positive parts and total $N=n+m$, with
+$2\beta_i\leq n+3=N-(m-3)$.
+A069981 counts ordered positive triples of total $N$ satisfying the non-strict
+ triangle inequalities $2\beta_i\leq N$. This is exactly the condition for $m=3$.
+A069982 counts the corresponding ordered positive quadruples.
+For $m=4$ and odd $n$, the integer upper bounds $2\beta_i\leq N-1$ and
+$2\beta_i\leq N$ coincide. For $n=2r$, the latter permits $\beta_i=r+2$,
+ whereas our bound is $r+1$. For each of four coordinates there are
+$\binom{r+1}{2}$ positive triples for the other coordinates, whose total is
+$r+2$. Two forbidden coordinates cannot occur together. Multiplying the number
+of forbidden triples by four gives the stated correction and completes the proof.
+\end{proof}
+The entry definitions and offsets were checked directly
+ \cite{oeis336106,oeis069981,oeis069982}. For example,
+\[ (b_n)_{n\geq0}=1,1,1,2,3,5,7,11,15,23,30,44,58,\ldots .\]
+The OEIS evidence record includes further terms and reproducible code.
+
+We next consider a question about the array $a_{n,m}$. For $s\geq2$, we
+define its antidiagonal, read in the following order, by
+\[D_s=(a_{1,s-1},a_{2,s-2},\ldots,a_{s-1,1}).\]
+For example $D_8=(7,15,30,19,12,1,0)$.
+\begin{theorem}[Antidiagonal unimodality]\label{ques:antidiagonal}
+For every integer $s\geq2$, the sequence $D_s$ is weakly unimodal.
+\end{theorem}
+\begin{proof}
+Let $N=s-1$ and $f_N(k)=a_{k,N+1-k}$, for $1\leq k\leq N$.
+We give a uniform argument for $N\geq96$ and then verify the remaining
+finite range exactly.
+
+We first interpret the count using binary words. A weak composition of
+$k$ into $N+1-k$ parts corresponds to a word of length $N$ with $k$ ones
+and $N-k$ zeros. Its parts are the lengths of the one-runs separated by
+the zeros, including the two ends. Thus $f_N(k)$ counts the family
+$\mathcal F_k$ of words whose longest one-run has length at most
+$h_k=\lceil k/2\rceil$.
+
+\emph{The increasing part.} Join consecutive families by changing one zero
+to one. For a zero position $z$ in a word of $\mathcal F_k$, let $L_z$
+be the total length of its adjoining one-runs. The change is forbidden
+exactly when $L_z\geq h_{k+1}$. Each run adjoins at most two zeros, so
+$\sum_z L_z\leq2k$. The number $b$ of forbidden positions therefore satisfies
+\[b\leq\frac{2k}{h_{k+1}}<4.\]
+Every lower word has at least $N-k-3$ allowed changes, and every upper
+word has at most $k+1$ preimages. Counting the changes gives
+\[(N-k-3)f_N(k)\leq(k+1)f_N(k+1).\]
+In particular, $f_N(k)\leq f_N(k+1)$ whenever $2k\leq N-4$.
+
+\emph{The decreasing part.} If $k$ is odd, deleting any one from a word
+of $\mathcal F_{k+1}$ preserves the run bound. If $k=2r$, its run bound
+is $r+1$, and there is at most one run of length $r+1$, since the word
+has only $2r+1$ ones. Deleting any one from that run gives a word in
+$\mathcal F_k$; if no such run exists, all deletions work.
+Hence every upper word has at least $k/2+1$ allowed deletions.
+Every lower word has at most $N-k$ preimages, giving
+\[(k/2+1)f_N(k+1)\leq(N-k)f_N(k).\]
+Thus $f_N(k+1)\leq f_N(k)$ whenever $3k\geq2N-2$.
+
+\emph{The middle comparisons.} By~\eqref{eq:lattice-binomial}, write
+\[
+ f_N(k)=U_k-B_k,\qquad U_k=\binom Nk,\qquad
+ B_k=(N-k+1)\binom{N-h_k-1}{k-h_k-1}.
+\]
+If $(N-2)/2<k\leq2N/3$, then $h_k+1\geq N/4$, and
+\[
+ \frac{B_k}{U_k}
+ =(N-k+1)\prod_{j=0}^{h_k}\frac{k-j}{N-j}
+ \leq(N+1)(2/3)^{N/4}<\frac1{N+1}
+ \qquad(N\geq96).
+\]
+To justify the last bound, for $96\leq N\leq99$ we have
+$(N+1)^2(2/3)^{N/4}\leq10000(2/3)^{24}<1$.
+Increasing $N$ by four multiplies this expression by at most
+$(2/3)(101/97)^2<1$, proving the bound for every $N\geq96$.
+
+Suppose $2k<N-1$ and the increasing-part argument does not apply.
+Then $k+1$ lies in the middle interval, and
+\[
+ U_{k+1}-U_k
+ =U_{k+1}\frac{N-2k-1}{N-k}
+ \geq\frac{U_{k+1}}{N+1}>B_{k+1}.
+\]
+Since $B_k\geq0$, this proves $f_N(k+1)>f_N(k)$.
+Similarly, if $2k>N-1$ and the decreasing-part argument does not apply,
+then $k$ lies in the middle interval and
+\[
+ U_k-U_{k+1}
+ =U_k\frac{2k+1-N}{k+1}
+ \geq\frac{U_k}{N+1}>B_k.
+\]
+Hence $f_N(k)>f_N(k+1)$.
+For even $N$, we have proved weak increase to $N/2$ and weak decrease
+afterward. For odd $N$, the sequence increases weakly to $(N-1)/2$
+and decreases weakly from $(N+1)/2$. Either order of the two central
+terms gives a weakly unimodal sequence.
+
+\emph{The finite range.} For $1\leq N\leq95$, we evaluate the binomial
+formula exactly and check that no strict increase follows a strict decrease.
+Every one of these 95 rows passes. The accompanying program
+\texttt{computations/antidiagonal\_unimodality.py} also checks all 4,560
+entries independently by multiplying $(1+z+\cdots+z^{h_k})^{N+1-k}$
+with integer arithmetic. The full rows and the integer bounds used above
+are saved with its output. This finite computation completes the proof
+for $2\leq s\leq96$; the preceding argument covers every $s\geq97$.
+\end{proof}
+
+\begin{proof}[Second proof, using the closed formula]
+We retain $N=s-1$ and $f_n=a_{n,N+1-n}$. The finite check for
+$N<96$ is the one in the first proof. We now prove all the remaining
+comparisons directly from Theorem~\ref{thm:lattice-count}.
+
+For $n\geq2$, $m\geq2$, put $h=\lceil n/2\rceil$, $r=\lfloor n/2\rfloor$,
+and write the closed formula as
+\[
+ a_{n,m}=\binom{n+m-1}{n}(1-p(n,m)),\qquad
+ p(n,m)=\frac{m\binom{r+m-2}{r-1}}{\binom{n+m-1}{n}}.
+\]
+Here $p(n,m)$ is the relative correction to the binomial term.
+Cancelling factorials gives
+\[
+ \frac{p(n,m+1)}{p(n,m)}
+ =\frac{(m+1)(m+r-1)}{m(m+n)}<1,
+\]
+because the denominator minus the numerator is $mh-r+1>0$.
+Thus the relative correction decreases as $m$ increases.
+
+\emph{The increasing part.} Suppose $N\geq96$ and $2\leq n\leq N/2$,
+and set $m=N+1-n\geq n+1$. With $U_n=\binom Nn$, we have
+\[
+ \frac{U_n-U_{n-1}}{U_n}=\frac{m-n}{m}.
+\]
+We claim that $p(n,m)<(m-n)/m$. For $n\geq13$, monotonicity in $m$
+and the falling-factorial expression for $p$ give
+\[
+ p(n,m)\leq p(n,n+1)
+ \leq\frac{n+1}{2^{\lceil n/2\rceil+1}}
+ <\frac1{n+1}\leq\frac{m-n}{m}.
+\]
+The strict inequality follows from
+$(n+1)^2<2^{\lceil n/2\rceil+1}$: check $n=13,14$, then increase $n$
+by two, multiplying the left side by less than two and the right side by two.
+For $2\leq n\leq12$, we have $m\geq85$ and
+\[
+ p(n,m)\leq m\left(\frac{n}{n+m-1}\right)^{h+1}
+ \leq n(n/m)^h<\frac12<\frac{m-n}{m}.
+\]
+Indeed the penultimate bound is at most $4/85$ for $n=2$, and at most
+$12(12/85)^2$ for $3\leq n\leq12$.
+Subtracting the correction from $U_n$, while the correction at $n-1$
+is nonnegative, now proves $f_n>f_{n-1}$.
+
+\emph{The decreasing part.} Suppose $N/2\leq n<N$, with
+$m=N+1-n\geq2$. It suffices to prove
+\[
+ p(n,m)<g(n,m):=\frac{n-m+2}{n+1}
+ =\frac{U_n-U_{n+1}}{U_n}.
+\]
+If $n<2(N-1)/3$, the middle estimate from the first proof, obtained
+solely from the closed formula, gives
+$p(n,m)<1/(N+1)\leq g(n,m)$.
+
+For $n\geq2(N-1)/3$, we have $m\leq r+2$. Direct cancellation gives
+\[
+ p(2r,m)=m\prod_{j=0}^{m-2}\frac{r+j}{2r+j+1},\qquad
+ p(2r+1,m)=p(2r,m)\frac{2r+1}{2r+m}\leq p(2r,m).
+\]
+If $m\geq9$, then $r\geq7$, each product factor is at most $2/3$, and
+\[
+ p(n,m)\leq m(2/3)^{m-1}
+ \leq9(2/3)^8<\frac7{15}
+ \leq\frac{r}{2r+1}\leq g(n,m).
+\]
+Here $m(2/3)^{m-1}$ decreases for $m\geq9$.
+For $3\leq m\leq8$, we have $n\geq89$, $r\geq44$, and
+$g(n,m)\geq83/90$. When $m=3$,
+$p(n,3)\leq3r/(2(2r+1))<3/4$.
+For $4\leq m\leq8$, every factor in the displayed product is at most
+$3/5$, so
+\[
+ p(n,m)\leq m(3/5)^{m-1}\leq4(3/5)^3
+ =\frac{108}{125}<\frac{83}{90}\leq g(n,m).
+\]
+Finally, for $m=2$, the closed formula gives $a_{n,2}=1$ for even $n$
+and $a_{n,2}=2$ for odd $n$, whereas $a_{n+1,1}=0$.
+This proves all the decreasing comparisons.
+
+For even $N$, the two parts meet at $N/2$. For odd $N$, they leave only
+the comparison between the two central terms; either order gives
+unimodality. Together with the finite check for $N<96$, this completes
+the second proof.
+\end{proof}
+
+\subsection{Progress on the path coefficient inequalities}
+\label{conj_results_section}
+
+A proper colouring of $P_n$ can be read as a word of length $n$ in which
+adjacent letters are different. The coefficient $c_\lambda$ counts these
+words with prescribed colour multiplicities $\lambda$. Throughout this
+subsection, the graph is the path under consideration; we include its name
+in the coefficient notation when it helps distinguish the cases.
+We first use inclusion--exclusion to count the words with arbitrary
+multiplicities, keeping the colour names fixed.
+
+\begin{proposition}\label{prop:path-ie}
+For positive multiplicities $\alpha_1,\ldots,\alpha_\ell$ of total $n$, put
+$B=b_1+\cdots+b_\ell$. Then
+\begin{equation}\label{eq:path-ie}
+ c_\alpha=
+ \sum_{\substack{1\leq b_i\leq\alpha_i\\1\leq i\leq\ell}}
+ (-1)^{n-B}B!\prod_{i=1}^{\ell}
+       \frac{\binom{\alpha_i-1}{b_i-1}}{b_i!}.
+\end{equation}
+In particular, for $0\leq r\leq\lfloor n/2\rfloor$,
+\begin{equation}\label{eq:twos-ones}
+ c_{2^r1^{n-2r}}=
+ \sum_{j=0}^r(-1)^j\binom{r}{j}\frac{(n-j)!}{2^{r-j}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We number the occurrences of each colour in their order along the word.
+For colour $i$, there are $\alpha_i-1$ possible events in which two
+successive occurrences are adjacent. A proper colouring avoids all these
+events.
+
+Suppose we choose $\alpha_i-b_i$ events for colour $i$ and require them
+to occur. They join its occurrences into $b_i$ ordered blocks. There are
+$\binom{\alpha_i-1}{b_i-1}$ choices of the events. We now have
+$B=b_1+\cdots+b_\ell$ blocks in total, which can be interleaved in
+$B!/\prod_i b_i!$ ways, since the order of the blocks of each colour is fixed.
+This counts words satisfying the chosen events, even if other adjacencies
+also occur. Applying inclusion--exclusion over all the events gives
+\eqref{eq:path-ie}.
+
+When every colour occurs at most twice, each repeated colour has just one
+ adjacency event. Choosing $j$ such colours contracts $j$ pairs, leaving
+$n-j$ symbols and $r-j$ repeated pairs. Their arrangements number
+$(n-j)!/2^{r-j}$, which proves~\eqref{eq:twos-ones}.
+In particular, when $r=0$, every colour occurs once and there is no
+adjacency restriction to impose. We obtain $c_{1^n}=n!$, the number of
+arrangements of $n$ distinct colours.
+\end{proof}
+
+We recall from Theorem~\ref{thm:path-support} that a supported partition
+$\lambda$ satisfies $\lambda_1\leq\lfloor(n+1)/2\rfloor$.
+We now ask what happens when $\lambda_1$ attains this maximum. As in the
+alternating-colour argument, we first place the colour corresponding to
+$\lambda_1$ and then arrange the remaining colours.
+We write $\beta=(\lambda_2,\ldots,\lambda_m)$ for their multiplicities and
+$\beta!=\prod_i\beta_i!$. By symmetry, the formulas below also apply when
+the remaining coordinates are reordered.
+
+\begin{proposition}\label{prop:path-max-formulas}
+For $P_{2k+1}$, $k\geq0$, let $\lambda=(k+1,\lambda_2,\ldots,\lambda_m)$
+be a partition of $2k+1$, with zeros appended if needed. Then
+\begin{equation}\label{eq:odd-path-max}
+ c_\lambda=\frac{k!}{\lambda_2!\cdots\lambda_m!}.
+\end{equation}
+For $P_{2k}$, $k\geq1$, let $\lambda=(k,\lambda_2,\ldots,\lambda_m)$
+be a partition of $2k$. Then
+\begin{equation}\label{eq:even-path-max}
+ c_\lambda=
+ \frac{(k-1)!}{\lambda_2!\cdots\lambda_m!}
+ \left(k(k+2)-\sum_{i=2}^m\lambda_i^2\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In both cases, the remaining multiplicities satisfy $|\beta|=k$.
+
+\emph{Odd case.} The $k$ gaps between successive occurrences of the fixed
+colour must each contain another vertex. These gaps use all $k$ remaining
+vertices. Hence both endpoints have the fixed colour, and it occupies
+positions $1,3,\ldots,2k+1$. See Figure~\ref{fig: path_5_col} for an example.
+The remaining positions are pairwise nonadjacent, so any arrangement of
+their colours is proper. Their number is $k!/\beta!$, which proves
+\eqref{eq:odd-path-max}.
+
+\emph{Even case.} For $P_{2k}$, the $k-1$ internal gaps require only $k-1$
+of the $k$ remaining vertices. We place the extra vertex in one of the
+$k+1$ gaps, including the two endpoint gaps. The two endpoint choices leave
+all the remaining vertices nonadjacent. Each of the other $k-1$ choices
+leaves exactly one adjacent pair, as shown in Figure~\ref{fig: path_6_gre_col}.
+Let $M=k!/\beta!$. When $k\geq2$, the number of arrangements on the
+remaining vertices with that one adjacent pair is
+\[M-\frac{(k-2)!}{\beta!}\sum_i\beta_i(\beta_i-1),\]
+The subtracted terms count the arrangements assigning the same colour to
+both adjacent positions. We therefore take two copies of $M$ and $k-1$
+copies of the displayed expression. Using $\sum_i\beta_i=k$ and simplifying,
+we obtain~\eqref{eq:even-path-max}. Finally, when $k=1$, the path $P_2$ has
+two colourings with a prescribed pair of distinct colours. The formula
+gives $2$ directly, so this case does not require a factorial of a negative integer.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.55\linewidth]{figures/Oddpathaltcolour.png}
+\caption{$P_5$ with its maximum colour class of size three shown in red.
+The remaining two vertices are nonadjacent.}
+\label{fig: path_5_col}
+\end{figure}
+\begin{figure}[!b]
+\centering
+\includegraphics[width=.65\linewidth]{figures/Evenpathgreedycolour.png}
+\caption{The four independent sets of size three in $P_6$.
+The first two have edgeless complements; each of the other two leaves one edge.}
+\label{fig: path_6_gre_col}
+\end{figure}
+
+\begin{samepage}
+\begin{proposition}[Odd-path maximal-part inequality]\label{prop:odd-path-lc}
+If a colouring of $P_{2k+1}$ has a colour class of size $k+1$, then its
+ multiplicity vector satisfies both root-direction inequalities.
+\end{proposition}
+\begin{proof}
+By symmetry, we may write $\lambda=(k+1,\lambda_2,\ldots,\lambda_m)$.
+We divide the proof into the following cases.
+
+\emph{Case 1: equal indices or an invalid shift.} If $i=j$, both inequalities
+are equalities. If a shift produces a negative coordinate, its coefficient
+is zero, so both inequalities hold.
+
+\emph{Case 2: a transfer involving the first coordinate.} One of the two
+shifted vectors has a coordinate $k+2$. Since no independent set of
+$P_{2k+1}$ has this size, its coefficient is zero. Again, both inequalities hold.
+
+\emph{Case 3: transfers among the remaining coordinates.} We may assume
+$i,j\geq2$, $i\neq j$, and $\lambda_i,\lambda_j>0$.
+Using~\eqref{eq:odd-path-max} and cancelling the common factorials, we get
+\[\frac{c_{\lambda+\varepsilon_i-\varepsilon_j}
+          c_{\lambda-\varepsilon_i+\varepsilon_j}}{c_\lambda^2}
+  =\frac{\lambda_i\lambda_j}{(\lambda_i+1)(\lambda_j+1)}\leq1.
+\]
+This proves the ordinary inequality. Multiplying by the factorial factors
+in the definition of $d_\lambda$ makes the ratio exactly $1$, so the
+normalized inequality also holds. Combining the three cases completes the
+proof. For $P_1$, there are no nontrivial admissible opposite transfers,
+and the same argument applies.
+\end{proof}
+\end{samepage}
+
+For the even path, the factorial term is accompanied by a quadratic
+expression. We first prove a comparison for this expression, which we
+will also use for odd cycles.
+\begin{lemma}\label{lem:quadratic-root}
+Suppose that, when one coordinate is fixed, the coefficients have the form
+\[c(\alpha)=C Q(\beta)/\beta!,\]
+where $C>0$ is constant and
+$Q(\beta)=A-\sum_i\beta_i^2\geq1$ at the vector considered.
+For a transfer between two coordinates of $\beta$, if the opposite coefficients
+ are given by the same formula and are nonnegative, both root inequalities hold.
+\end{lemma}
+\begin{proof}
+Since the other coordinate is fixed, multiplying $c(\alpha)$ by
+$\alpha!/n!$ cancels $\beta!$ and leaves a positive constant times $Q$.
+Thus it suffices to compare $Q$ at the two shifted vectors.
+Let $\delta=\beta_i-\beta_j$. For distinct indices, expanding the two
+squares gives $Q-2-2\delta$ and $Q-2+2\delta$. Hence
+\begin{equation}\label{eq:quadratic-comparison}
+ Q(\beta+\varepsilon_i-\varepsilon_j)
+ Q(\beta-\varepsilon_i+\varepsilon_j)
+ =(Q-2)^2-4\delta^2\leq Q^2.
+\end{equation}
+The last inequality follows from $Q\geq1$, since
+$Q^2-(Q-2)^2=4(Q-1)\geq0$. For equal indices there is equality.
+We have proved the normalized inequality, and the ordinary one follows
+from Definition~\ref{def:root-lc}.
+\end{proof}
+
+\begin{corollary}\label{cor:even-path-lc}
+If a colouring of $P_{2k}$ has a colour class of size $k$, then its multiplicity
+ vector satisfies both root-direction inequalities.
+\end{corollary}
+\begin{proof}
+We use~\eqref{eq:even-path-max}, with $\beta$ denoting the remaining
+multiplicities. We have
+$Q=k(k+2)-\sum_i\beta_i^2\geq k(k+2)-k^2=2k\geq2$.
+Therefore Lemma~\ref{lem:quadratic-root} applies to transfers among the
+remaining coordinates. Equal indices give equality, and a negative coordinate
+gives a zero factor. Finally, a transfer involving the fixed maximum
+coordinate gives a colour class of size $k+1$ on one side, which is impossible
+in $P_{2k}$. This covers all cases, as in Proposition~\ref{prop:odd-path-lc}.
+\end{proof}
+
+\subsubsection{Transfers between nearly equal multiplicities.}
+Fix the multiplicities $\beta$ of all colours except two, and let $t$
+be the total multiplicity of the two remaining colours. Keep the
+ordering of the coordinates and consider the slice
+\[
+ F_{t,\beta}(x,y)=\sum_{a=0}^t c_{(a,t-a,\beta)}x^ay^{t-a}.
+\]
+
+\begin{lemma}\label{lem:path-gamma}
+There are nonnegative integers $\gamma_j$ such that
+\begin{equation}\label{eq:path-gamma}
+ F_{t,\beta}(x,y)=\sum_{j=0}^{\lfloor t/2\rfloor}
+ \gamma_j(xy)^j(x+y)^{t-2j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Place the colours counted by $\beta$ and discard a placement if it
+assigns the same colour to adjacent vertices. The unfilled vertices
+form a disjoint union of paths. A component with $2r$ vertices has two
+alternating colourings, so it contributes $2(xy)^r$. A component with
+$2r+1$ vertices contributes $(xy)^r(x+y)$, according to the colour on
+its endpoints. Multiplying these factors for a placement gives
+$2^e(xy)^j(x+y)^{t-2j}$, where $e$ is the number of even components.
+Summing over placements gives~\eqref{eq:path-gamma}.
+\end{proof}
+
+\begin{theorem}\label{thm:path-balanced}
+Conjecture~\ref{MMS_conj} holds for every transfer between two colours
+whose multiplicities differ by at most one. In particular, it holds in
+every direction when the positive multiplicities take at most two
+consecutive values.
+\end{theorem}
+\begin{proof}
+Put $v_a=c_{(a,t-a,\beta)}/\binom{t}{a}$. The corresponding $d$-coefficient
+is $(t!\beta!/n!)v_a$, with the same factor for every $a$. The $j$th
+summand of~\eqref{eq:path-gamma} contributes
+\[
+ \gamma_j\frac{(t-2j)!}{t!}(a)_{\underline j}(t-a)_{\underline j}
+\]
+to $v_a$, where $(a)_{\underline j}=a(a-1)\cdots(a-j+1)$ and the empty
+product is $1$. The contribution is symmetric in $a$ and $t-a$,
+and is zero unless $j\leq a\leq t-j$. When both products at $a$ and
+$a+1$ are positive, their ratio, with the larger index in the numerator,
+is
+\[
+ \frac{(a+1)(t-a-j)}{(a+1-j)(t-a)}.
+\]
+The numerator minus the denominator is $j(t-2a-1)$, so the ratio is
+at least $1$ for $a\leq(t-1)/2$. The initial zeros also respect this
+order. Thus every summand, and hence $v_a$ itself, is symmetric
+and weakly increases towards the middle.
+
+If the two multiplicities differ by at most one, the centre of the
+comparison is a middle term of $v_a$. Both neighbours are at most
+that term. Multiplying the bounds proves the normalized inequality.
+Pairs with equal indices or with a zero coordinate are covered by
+Definition~\ref{def:root-lc}.
+\end{proof}
+
+\subsubsection{A fixed colour one below maximum size.}
+Let a fixed colour occur $a$ times, and write $\beta$ for the
+multiplicities of the other colours, with $B=|\beta|$. Deleting the
+fixed colour leaves a word $w$ of content $\beta$. To recover a
+proper word, we insert the fixed colour at most once in each of
+the $B+1$ gaps of $w$. Every gap between equal letters must be filled.
+If $q(w)$ counts the equal adjacent pairs of $w$, then the $B+1-a$
+unfilled gaps can be chosen from the $B+1-q(w)$ gaps left over.
+Consequently, for $a\leq B+1$,
+\begin{equation}\label{eq:path-gap}
+ c_{(a,\beta)}=\sum_w\binom{B+1-q(w)}{B+1-a},
+\end{equation}
+Here $w$ ranges over all words of content $\beta$, and the binomial
+coefficient is zero when its lower index exceeds its upper index.
+The cases with zero or one unfilled gap give the formulas in
+Proposition~\ref{prop:path-max-formulas}. We next use two unfilled gaps.
+
+\begin{proposition}\label{prop:path-two-gap-formula}
+For $B\geq2$, put $S_j=\sum_i\beta_i^j$. Then
+\begin{equation}\label{eq:path-two-gap-formula}
+ \beta!c_{(B-1,\beta)}=\frac{(B-2)!}{2}R(\beta),
+ \qquad
+ R(\beta)=(B^2-S_2)^2+2B^2(B-1)-2S_3+4S_2-2B.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $M_j=\beta!\sum_w\binom{q(w)}j$. As in the proof of
+Proposition~\ref{prop:path-ie}, choose $j$ equal adjacencies and merge
+each chosen pair into the same block. For colour $i$, there are
+$\binom{\beta_i-1}{j_i}$ ways to select $j_i$ adjacencies among its
+ordered occurrences. Interleaving the remaining $B-j$ blocks and
+multiplying by $\beta!$ gives
+\[
+ M_j=(B-j)!\sum_{\sum_i j_i=j}
+       \prod_i \binom{\beta_i-1}{j_i}
+                 \frac{\beta_i!}{(\beta_i-j_i)!}.
+\]
+The product runs over positive $\beta_i$, and $0\leq j_i<\beta_i$.
+Writing $U_i=\beta_i(\beta_i-1)$, we obtain
+\begin{align*}
+ M_0&=B!,\qquad M_1=(B-1)!(S_2-B),\\
+ M_2&=(B-2)!\left(
+   \sum_i\frac{U_i(\beta_i-1)(\beta_i-2)}{2}
+     +\sum_{i<j}U_iU_j\right)\\
+    &=\frac{(B-2)!}{2}
+       \bigl((S_2-B)^2-2(S_3-2S_2+B)\bigr).
+\end{align*}
+The first sum for $M_2$ selects both adjacencies in one colour, and
+the second selects them in distinct colours. Finally,
+\begin{equation*}
+ \binom{B+1-q}{2}=\binom{B+1}{2}-Bq+\binom q2.
+\end{equation*}
+Substitute this identity into~\eqref{eq:path-gap} and multiply by
+$\beta!$ to obtain
+\[
+ \beta!c_{(B-1,\beta)}=\binom{B+1}{2}M_0-BM_1+M_2.
+\]
+Collecting terms gives~\eqref{eq:path-two-gap-formula}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:path-near-max}
+In $P_{2k+1}$, $k\geq1$, fix a colour class of size $k$. The normalized
+coefficient inequality holds for every transfer between two other colours.
+\end{theorem}
+\begin{proof}
+Here $B=k+1$. Only two distinct positive coordinates need to be
+compared. Write them as $x,y$, with $u=x+y$, and let $\eta$ be the
+remaining coordinates of $\beta$. Since $B$ and the fixed class
+size are constant, $d_{(B-1,\beta)}$ is a positive constant times
+$R(\beta)$ by~\eqref{eq:path-two-gap-formula}.
+
+Write $H=|\eta|$, $E_j=e_j(\eta)$, and
+$L=B^2-u^2-\sum_i\eta_i^2=2uH+2E_2$. Set $p=xy$.
+Using $x^2+y^2=u^2-2p$ and $x^3+y^3=u^3-3up$, we have
+\[
+ R(x,y,\eta)=\mathcal R(p)=4p^2+Kp+T,\qquad
+ K=4L+6u-8,\qquad T=R(u,0,\eta).
+\]
+Since $u\geq2$, we have $K>0$. Also $T>0$: each word in
+\eqref{eq:path-gap} has $q(w)\leq B-1$, so for two unfilled gaps its
+contribution is positive.
+
+We need $K^2-8T\geq0$. Substituting $B=u+H$ and
+$\sum_i\eta_i^2=H^2-2E_2$, $\sum_i\eta_i^3=H^3-3HE_2+3E_3$ yields
+\begin{align}
+ K^2-8T
+ ={}&16H^2(2u^2-3u-1)+16H(3u^2-6u+1)
+       +4(5u^2-20u+16)\notag\\
+ &+16\bigl((4u-3)HE_2+(6u-4)E_2+2E_2^2+3E_3\bigr).
+ \label{eq:path-gap-positive}
+\end{align}
+For $u\geq3$, all terms are nonnegative. For $u=2$ and $H\geq1$,
+the first three terms sum to $16(H^2+H-1)>0$, and the other terms
+are nonnegative. If $u=2$ and $H=0$, then $x=y=1$ and
+Theorem~\ref{thm:path-balanced} already applies.
+
+For $p\geq0$ the derivative of $\log\mathcal R(p)$ is positive,
+and its second derivative is
+\[
+ \frac{8T-K^2-8Kp-32p^2}{\mathcal R(p)^2}\leq0.
+\]
+The map $x\mapsto x(u-x)$ is concave on $[0,u]$. Composing it with
+the increasing concave function $\log\mathcal R$ gives a concave
+function on this interval. The midpoint comparison at $x-1,x,x+1$
+is the desired inequality for $R$, and therefore for $d$.
+\end{proof}
+
+\subsubsection{Two stronger polynomial properties.}
+We give two specializations of path CSFs that fail stronger
+conditions. In both examples we use three colours.
+
+\begin{proposition}\label{prop:path-stability}
+The polynomial $X_{P_7}^{(3)}$ is not real stable.
+\end{proposition}
+\begin{proof}
+Real stability excludes zeros with all variables in the open upper
+half-plane. Thus a real stable $X_{P_7}^{(3)}$ would make
+$X_{P_7}(t+3,t,t-2)$ real-rooted. Indeed, a nonreal root or its
+conjugate would give a zero with all three imaginary parts positive.
+Applying~\eqref{eq:path-ie} to the three-colour weights gives
+\begin{align*}
+ p(t)&=\tfrac12 X_{P_7}(t+3,t,t-2)\\
+     &=96t^7+224t^6-631t^5-1173t^4
+         +1588t^3+1512t^2-1404t-108.
+\end{align*}
+Start with $p,p'$ and take negative remainders to obtain the Sturm
+chain. Its degrees and signs at infinity are
+\[
+\begin{array}{c|rrrrrrrr}
+ \text{degree}&7&6&5&4&3&2&1&0\\ \hline
+ -\infty&-&+&-&+&-&+&-&-\\
+ +\infty&+&+&+&+&+&+&+&-
+\end{array}
+\]
+The variation drops from $6$ to $1$, so $p$ has five real zeros.
+The chain ends in a nonzero constant, so all roots are simple.
+The other two zeros form a nonreal conjugate pair.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{proposition}\label{prop:path-not-lorentzian}
+The polynomial $X_{P_{13}}^{(3)}$ is not Lorentzian.
+\end{proposition}
+\begin{proof}
+We use the order-$11$ derivative $\partial_x^6\partial_y^5 X_{P_{13}}^{(3)}$.
+The weight $(8,5,0)$ lies outside the support by
+Theorem~\ref{thm:path-support}.
+For weights $(7,6,0)$ and $(7,5,1)$, the maximal-class formula gives
+$1$ and $6$. For $(6,6,1)$ and $(6,5,2)$,
+Proposition~\ref{prop:path-two-gap-formula} gives $36$ and $206$.
+It follows that
+\[
+ \frac{\partial_x^6\partial_y^5X_{P_{13}}^{(3)}}{6!5!}
+   =42xy+42xz+21y^2+216yz+206z^2.
+\]
+Its Hessian is
+\[
+ M=\begin{pmatrix}
+ 0&42&42\\
+ 42&42&216\\
+ 42&216&412
+ \end{pmatrix},
+ \qquad \det M=-38808,\qquad \operatorname{tr}M=454.
+\]
+The eigenvalues are real because $M$ is symmetric. The determinant
+forces an odd number of negative eigenvalues, and the trace excludes
+three negative eigenvalues. Thus $M$ has two positive eigenvalues,
+contrary to the Lorentzian criterion recalled in Section~\ref{sec:dyck}.
+\end{proof}
+
+The three principal minors of order two of $M$ are $-1764$, $-1764$
+and $-29352$. In particular, the failure of the full Hessian
+condition here is compatible with the pairwise inequalities of
+Conjecture~\ref{MMS_conj}.
+
+\subsubsection{Exact verification.}
+We evaluate~\eqref{eq:path-ie} by integer convolution. For a second
+method, we use Stanley's path series in Theorem~\ref{thm:path-series}.
+In $m$ variables, summing all homogeneous degrees gives
+\[
+ \sum_{n\geq0} X_{P_n}^{(m)}(\mathbf x)=
+ \frac{\prod_{i=1}^m(1+x_i)}
+ {1-\displaystyle\sum_{\substack{A\subseteq[m]\\|A|\geq2}}
+                    (|A|-1)\prod_{i\in A}x_i}.
+\]
+Multiplying by the denominator and comparing coefficients gives
+\begin{equation}\label{eq:path-positive-recurrence}
+ c_\alpha=\mathbf1_{\{\alpha_i\in\{0,1\}\ \forall i\}}+
+ \sum_{\substack{A\subseteq[m]\\|A|\geq2}}(|A|-1)c_{\alpha-\mathbf1_A},
+ \qquad c_{\mathbf 0}=1,
+\end{equation}
+where $\mathbf1_A$ is the indicator vector of $A$ and an invalid
+weight contributes zero. The right-hand coefficients have smaller
+total degree, so this is a recurrence using only nonnegative integers.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact checks of the normalized path inequality using
+\eqref{eq:normalized-root}. The rows overlap.}
+\label{tab:path-checks}
+\medskip
+\begin{tabular}{@{}llr@{}}
+\toprule
+Range & Coefficient calculation & Directions checked\\
+\midrule
+$1\leq n\leq25$, all colours & Inclusion--exclusion & $56\,893$\\
+$26\leq n\leq50$, all colours & Inclusion--exclusion & $16\,435\,955$\\
+$n\leq1000$, at most $3$ colours & Recurrence & $21\,208\,000$\\
+$n\leq200$, at most $4$ colours & Recurrence & $8\,837\,500$\\
+$n\leq120$, at most $5$ colours & Recurrence & $13\,621\,757$\\
+$n\leq80$, at most $6$ colours & Recurrence & $8\,766\,925$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every comparison in Table~\ref{tab:path-checks} passes. We check
+pairs of positive coordinate values up to symmetry, allowing
+equal values when both occur. Zero coordinates give a zero factor.
+If a centre has a coordinate greater than $\lceil n/2\rceil$,
+one of the two opposite shifts still exceeds the support bound.
+The first two rows therefore cover every multiplicity vector
+through $50$ vertices. The recurrence agrees with
+\eqref{eq:path-ie} on the supported vectors through $n=30$ in
+the stated fixed-colour domains. We also compare with SageMath
+through eight vertices and check the component and gap formulas
+against SageMath in the accompanying notebooks.
+
+The two-colour slices suggest a separate test. Suppose the nonzero
+polynomial $F_{t,\beta}(x,1)$ has only real nonpositive zeros.
+Then $F_{t,\beta}(x,y)$ is a product of $t$ nonnegative linear
+factors up to a positive constant, including a factor $y$ for
+each degree lost under $y=1$. Newton's inequalities give
+log-concavity of $c_{(a,t-a,\beta)}/\binom{t}{a}$, by a limit
+if any linear factor is $x$ or $y$.
+
+To check the zeros, it suffices to show that
+$\Gamma(z)=\sum_j\gamma_jz^j$ has only real nonpositive zeros.
+Writing its factors as $z+\rho$ with $\rho\geq0$ gives factors
+$xy+\rho(x+y)^2$ and a power of $x+y$ in~\eqref{eq:path-gamma}.
+At $y=1$ the factor for $\rho=0$ is $x$. For $\rho>0$ the
+quadratic has discriminant $1+4\rho>0$, and both roots are negative. Exact
+rational root isolation certifies this criterion in each of the
+$2\,066\,751$ nonzero slices checked for $3\leq n\leq45$.
+An additional $8\,984$ sampled directions with $40\leq n\leq300$
+pass the normalized comparison. The computations and their
+domains are recorded in Appendix~\ref{app:reproduce}.
+
+\subsection{Extending results to cycle graphs}
+\label{sec:cycles}
+
+We now extend the arguments to cycle graphs. We first note that a colour
+can occur at most $\lfloor n/2\rfloor$ times in $C_n$. In particular, the
+maximum is $k$ for $C_{2k+1}$, whereas it is $k+1$ for $P_{2k+1}$.
+We will first determine the support and then count the coefficients when
+one colour attains this maximum.
+
+\begin{proposition}\label{prop:cycle-support}
+For $k\geq2$, $X_{C_{2k}}^{(m)}$ is SNP with Newton polytope
+$\Perm_m(k,k)$. For $k\geq1$, $X_{C_{2k+1}}^{(m)}$ is SNP with Newton
+ polytope $\Perm_m(k,k,1)$.
+\end{proposition}
+\begin{proof}
+We first identify the Newton polytope. Let $\lambda$ be the partition in the
+statement. Every colour class has size at most $k$, so every colouring
+weight is dominated by $\lambda$.
+An alternating two-colouring in the even case, and an alternating colouring of
+ the first $2k$ vertices followed by a third colour in the odd case, gives weight
+$\lambda$. Colour permutations therefore put every vertex of $\Perm_m(\lambda)$
+ in the support when $m\geq\ell(\lambda)$. Together with Rado's theorem this
+ proves equality of the convex hulls.
+
+We now show that every lattice point occurs. By
+Theorem~\ref{thm:cycle-series}, $X_{C_n}$ is e-positive. It is therefore
+Schur-positive, since $e_r=s_{1^r}$ and products of Schur functions have
+nonnegative Schur coefficients.
+Write $X_{C_n}=\sum_\mu A_\mu s_\mu$, $A_\mu\geq0$.
+If $A_\mu>0$, then the monomial $m_\mu$ occurs, so $\mu\preceq\lambda$.
+But $c_{C_n}(\lambda)>0$, and $m_\lambda$ can occur in $s_\mu$ only if
+$\lambda\preceq\mu$. It follows that $A_\lambda>0$.
+Every integer vector dominated by $\lambda$ occurs in $s_\lambda$, and therefore
+ in $X_{C_n}$. This proves the required lower support containment; the upper
+ containment was already shown. If $m<\ell(\lambda)$, the cycle has no proper
+ colouring with $m$ colours and both sets are empty.
+\end{proof}
+This proof uses the dominance criterion for SNP in
+\cite[Proposition 2.5(III)]{monical_tokcan_yong}. The positive coefficient
+of $s_\lambda$ supplies all the required lattice points.
+
+\begin{proposition}\label{prop:cycle-max-formulas}
+For $k\geq2$ and $|\beta|=k$,
+\begin{equation}\label{eq:even-cycle-max}
+ c_{C_{2k}}(k,\beta)=\frac{2k!}{\beta!}.
+\end{equation}
+For $k\geq1$ and $|\beta|=k+1$,
+\begin{equation}\label{eq:odd-cycle-max}
+ c_{C_{2k+1}}(k,\beta)=
+ \frac{(2k+1)(k-1)!}{\beta!}
+ \left((k+1)^2-\sum_i\beta_i^2\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Even case.} There are two placements of the fixed colour class of
+size $k$. Both alternate around the cycle and leave all the other vertices
+nonadjacent. Any arrangement of the remaining colours is proper, giving
+$2k!/\beta!$ and proving~\eqref{eq:even-cycle-max}.
+
+\emph{Odd case.} The $k$ cyclic gaps between successive vertices of the fixed
+colour contain $k+1$ vertices. Hence exactly one gap has length two, and
+the others have length one. The unique edge whose endpoints are both in
+the complement determines the placement, so there are $2k+1$ choices.
+This also holds when $k=1$. For each choice, we count all arrangements of
+the remaining colours and subtract those giving the same colour to both
+endpoints of that edge. We obtain
+\[
+ \frac{1}{\beta!}\left((k+1)!-(k-1)!\sum_i\beta_i(\beta_i-1)\right).
+\]
+Using $\sum_i\beta_i=k+1$ and multiplying by the $2k+1$ choices of the
+fixed colour class gives~\eqref{eq:odd-cycle-max}.
+\end{proof}
+
+\begin{theorem}\label{thm:cycle-max-lc}
+At every supported multiplicity vector with a colour class of maximum size,
+$X_{C_n}$ satisfies both root-direction inequalities.
+\end{theorem}
+\begin{proof}
+We fix the coordinate corresponding to the maximum colour class.
+For even cycles, the factorial-normalized coefficient in
+\eqref{eq:even-cycle-max} is constant when this coordinate is fixed.
+The comparison is therefore an equality for transfers among the other
+coordinates, as in the odd-path case.
+
+For odd cycles, let $Q=(k+1)^2-\sum_i\beta_i^2$.
+A proper colouring has at least two other positive multiplicities. Hence
+$\sum_i\beta_i^2\leq k^2+1$, and $Q\geq2k\geq2$.
+Lemma~\ref{lem:quadratic-root} proves the comparison for transfers among them
+ whenever both opposite coefficients are positive. If one is zero the inequality
+ is immediate. A transfer involving the fixed maximum coordinate gives an
+ impossible colour class of size $k+1$ on one side. Negative coordinates give
+ zero, and equal indices give equality, covering the remaining cases.
+\end{proof}
+
+\subsection{Extending saturation to the circular family}
+\label{sec:circular-results}
+
+The cycle result leads us to consider the larger family in
+Definition~\ref{def:circular}. We ask whether saturation continues to hold.
+\begin{conjecture}\label{conj:circular-snp}
+For every admissible circular area sequence $a$ and every $m\geq1$,
+$X_{H(a)}^{(m)}$ has a saturated Newton polytope.
+\end{conjecture}
+Here we consider the convex hull of all supported multiplicities. The
+following example shows why we must allow a hull with more than one
+maximal colouring weight.
+
+For example, $a=(1,2,1,2,1,2)$ gives
+\begin{equation}\label{eq:circular-example}
+ X_{H(a)}=6m_{3111}+6m_{222}+24m_{2211}+144m_{21111}+720m_{111111}.
+\end{equation}
+We compare the maximal weights $3111$ and $222$. The first has larger
+first part, since $3>2$, but its first three parts sum to $5<6$.
+Thus neither dominates the other, and no supported weight dominates all
+the others. Every vertex of the Newton polytope is a supported integer
+weight, so this polytope cannot be a single partition permutahedron.
+Nevertheless, our exact check shows that it is SNP. MMS Example 7.5 also
+illustrates the distinction between saturation and M-convexity for a claw-free graph.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact saturation checks and the historical log. Inputs are area
+sequences, so isomorphic graphs may occur more than once. The historical
+False flags do not give certified saturation failures.}
+\label{tab:circular-audit}
+\medskip
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Admissible inputs & Exact SNP checks & Historical records & Historical False flags\\
+\midrule
+1 & 1 & 1 & 1 & 0\\
+2 & 4 & 4 & 4 & 0\\
+3 & 18 & 18 & 18 & 3\\
+4 & 82 & 82 & 82 & 29\\
+5 & 370 & 370 & 370 & 171\\
+6 & 1648 & 1648 & 1141 & 597\\
+\midrule
+Total & 2123 & 2123 & 1616 & 800\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We carried out the circular experiment in SageMath 10.8, keeping every
+vertex of $[n]$, including isolated vertices. For every admissible input
+through $n=6$, the monomial coefficients agree with an independent
+stable-partition enumeration, and the polynomial is SNP
+(Table~\ref{tab:circular-audit}).
+
+We explain how the saturation check works. By symmetry, it suffices to
+consider absent partitions of $n$, padded with zeros to $n$ coordinates.
+We first try to exclude each absent partition from the hull by a valid
+prefix-sum inequality. If this does not decide membership, we test it using
+an exact rational polyhedron. An absent partition lying in the hull would
+give a missing lattice point. For comparison, the claw $K_{1,3}$ has such
+a point: $(2,2)$ is absent from the support but is the midpoint of the
+supported weights $(3,1)$ and $(1,3)$. The check detects this failure.
+
+It is enough to use $n$ variables. Indeed, a nonnegative integer vector
+of total $n$ has at most $n$ positive coordinates. Setting any additional
+coordinates to zero restricts the hull to a face. Hence the check also
+covers every other number of variables.
+
+We now compare these results with the historical computations. The local file
+ \texttt{output saturation.txt} contains 1,616 records, of which 800 say
+ \texttt{False}; its exact generating program is unavailable. Rechecking every
+recorded sequence gives SNP.
+
+The August 21, 2024 program later supplied by
+ the author instead has all-successful pasted output followed by a LattE abort
+ during $n=6$. Its constructor \texttt{DiGraph(edges)} omits isolated vertices.
+Its comparison of all support exponents with integer points of their convex
+ hull is an actual saturation test, but a backend error has no Boolean result.
+The last successful input and the program's loop order identify the next input
+ as $(0,1,2,3,4,5)$, giving $K_6$; this failing-input identification is inferred,
+ since it was not printed before the crash.
+Its polynomial is $X_{K_6}=720e_6$, with $\binom{12}{6}=924$ squarefree
+ monomials in twelve variables. Their hull is the hypersimplex
+$\{x\in[0,1]^{12}:\sum_i x_i=6\}$, whose integer points are exactly those
+ exponent vectors. It is saturated. The new notebook checks this case without
+ invoking LattE.
+
+Thus every circular input through six vertices satisfies
+Conjecture~\ref{conj:circular-snp}. The statement for arbitrary $n$ remains
+unproved here. The accompanying code and executed notebooks record the
+software versions, exact predicates, program hashes, and enumeration domains.
+
+\section{Final Remarks}
+
+We obtained the path coefficient inequalities from two ways of
+partially colouring a path. With two colours left, the unfilled
+vertices split into alternating components. This makes the
+binomially normalized coefficient increase towards the middle
+of its slice. With one colour fixed, the gaps of the remaining
+word give a formula that can be compared directly along transfers.
+The resulting cases include balanced transfers, maximal classes,
+and transfers among the other colours in an odd path with a fixed
+class one below maximum size. In the last case the argument keeps
+the fixed class unchanged.
+
+For the cases of Conjecture~\ref{MMS_conj} outside these proofs, the
+report gives finite checks and a sufficient condition in terms of
+the zeros of the two-colour slices. Nonnegative $\gamma_j$ alone
+cannot give the full inequality: for $(x+y)^4+x^2y^2$, the first three
+binomially normalized coefficients are $1,1,7/6$. The path examples
+in Propositions~\ref{prop:path-stability} and~\ref{prop:path-not-lorentzian}
+also show that the whole polynomial need not have either of the
+two stronger properties.
+
+On the geometric side, the path support gives the lattice count
+and its antidiagonal unimodality, and Schur positivity together
+with a dominating shape proves saturation for cycles. All the
+circular area sequences through six vertices pass the exact
+saturation test. The incomparable weights of
+\eqref{eq:circular-example} show why extending this result
+will require an argument that allows more than one maximal
+colouring weight.
+
+\appendix
+\section{Reproducing the checks}\label{app:reproduce}
+
+The project includes three executed notebooks: the path coefficients,
+the path inequality cases and counterexamples, and circular saturation.
+The last notebook checks the claw as a nonsaturated control and the
+inferred $K_6$ crash input without invoking LattE.
+The path inequality notebook compares the gap and component counts
+with SageMath and computes the two counterexample certificates
+independently. The exact Python runs cover the ranges of
+Table~\ref{tab:path-checks}, both antidiagonal arguments, and the
+binary slice and sampled direction checks. They also check the
+gap formulas on every partition of $B$ for $2\leq B\leq30$ and
+verify~\eqref{eq:path-gap-positive} symbolically.
+
+The command \verb|./computations/run_all.sh NEW_DIRECTORY| runs the
+checks in a fresh directory. The programs, software requirements,
+and individual commands are listed in \texttt{computations/README.md}.
+The executed results record the graph sizes, exact comparisons,
+software versions, and source hashes. The historical saturation
+log accompanies the project for the independent recheck described
+in Section~\ref{sec:circular-results}.
+
+\printbibliography
+
+\end{document}  

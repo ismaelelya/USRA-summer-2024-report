@@ -1,0 +1,225 @@
+{
+  "python": "3.13.2",
+  "software": "Python standard library",
+  "script_sha256": "f6fe55dacc54f1e7545fa1f354f9bc972a1b1beaac0bef3d137f2c5425dd7a3c",
+  "small_direct_enumeration": [
+    {
+      "n": 1,
+      "path_formula": true,
+      "extremal_formulas": true
+    },
+    {
+      "n": 2,
+      "path_formula": true,
+      "extremal_formulas": true
+    },
+    {
+      "n": 3,
+      "path_formula": true,
+      "extremal_formulas": true
+    },
+    {
+      "n": 4,
+      "path_formula": true,
+      "extremal_formulas": true
+    },
+    {
+      "n": 5,
+      "path_formula": true,
+      "extremal_formulas": true
+    },
+    {
+      "n": 6,
+      "path_formula": true,
+      "extremal_formulas": true
+    },
+    {
+      "n": 7,
+      "path_formula": true,
+      "extremal_formulas": true
+    },
+    {
+      "n": 8,
+      "path_formula": true,
+      "extremal_formulas": true
+    }
+  ],
+  "path_checks": [
+    {
+      "n": 1,
+      "partitions": 1,
+      "nontrivial_directions_up_to_symmetry": 0,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 2,
+      "partitions": 2,
+      "nontrivial_directions_up_to_symmetry": 1,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 3,
+      "partitions": 3,
+      "nontrivial_directions_up_to_symmetry": 2,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 4,
+      "partitions": 5,
+      "nontrivial_directions_up_to_symmetry": 5,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 5,
+      "partitions": 7,
+      "nontrivial_directions_up_to_symmetry": 9,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 6,
+      "partitions": 11,
+      "nontrivial_directions_up_to_symmetry": 17,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 7,
+      "partitions": 15,
+      "nontrivial_directions_up_to_symmetry": 28,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 8,
+      "partitions": 22,
+      "nontrivial_directions_up_to_symmetry": 47,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 9,
+      "partitions": 30,
+      "nontrivial_directions_up_to_symmetry": 73,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 10,
+      "partitions": 42,
+      "nontrivial_directions_up_to_symmetry": 114,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 11,
+      "partitions": 56,
+      "nontrivial_directions_up_to_symmetry": 170,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 12,
+      "partitions": 77,
+      "nontrivial_directions_up_to_symmetry": 253,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 13,
+      "partitions": 101,
+      "nontrivial_directions_up_to_symmetry": 365,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 14,
+      "partitions": 135,
+      "nontrivial_directions_up_to_symmetry": 525,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 15,
+      "partitions": 176,
+      "nontrivial_directions_up_to_symmetry": 738,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 16,
+      "partitions": 231,
+      "nontrivial_directions_up_to_symmetry": 1033,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 17,
+      "partitions": 297,
+      "nontrivial_directions_up_to_symmetry": 1422,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 18,
+      "partitions": 385,
+      "nontrivial_directions_up_to_symmetry": 1948,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 19,
+      "partitions": 490,
+      "nontrivial_directions_up_to_symmetry": 2634,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 20,
+      "partitions": 627,
+      "nontrivial_directions_up_to_symmetry": 3545,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 21,
+      "partitions": 792,
+      "nontrivial_directions_up_to_symmetry": 4721,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 22,
+      "partitions": 1002,
+      "nontrivial_directions_up_to_symmetry": 6259,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 23,
+      "partitions": 1255,
+      "nontrivial_directions_up_to_symmetry": 8227,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 24,
+      "partitions": 1575,
+      "nontrivial_directions_up_to_symmetry": 10767,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    },
+    {
+      "n": 25,
+      "partitions": 1958,
+      "nontrivial_directions_up_to_symmetry": 13990,
+      "log_concavity_failures": [],
+      "ultra_log_concavity_failures": []
+    }
+  ],
+  "elapsed_seconds": 0.7996113749977667
+}

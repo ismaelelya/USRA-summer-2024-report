@@ -1,0 +1,113 @@
+{
+  "created_utc": "2026-11-29T09:09:11.458416+00:00",
+  "python": "3.13.2",
+  "program_sha256": "25ca8bcc02693bccade7a4f1872daada132f5445163ee029a4b6f54c9659edbc",
+  "coefficient_program_sha256": "f6fe55dacc54f1e7545fa1f354f9bc972a1b1beaac0bef3d137f2c5425dd7a3c",
+  "elapsed_seconds": 0.1712659160111798,
+  "mode": "stronger",
+  "result": {
+    "warning": "Neither example violates the requested coefficient inequality.",
+    "not_real_stable": {
+      "path_vertices": 7,
+      "variables": 3,
+      "substitution": [
+        "t+3",
+        "t",
+        "t-2"
+      ],
+      "polynomial_coefficients_descending": [
+        192,
+        448,
+        -1262,
+        -2346,
+        3176,
+        3024,
+        -2808,
+        -216
+      ],
+      "degree": 7,
+      "number_of_real_roots_with_multiplicity": 5,
+      "method": "direct enumeration of 192 proper three-colour words; exact rational root isolation"
+    },
+    "not_Lorentzian": {
+      "path_vertices": 13,
+      "variables": 3,
+      "derivative_multiindex": [
+        6,
+        5,
+        0
+      ],
+      "Hessian_divided_by_gamma_factorial": [
+        [
+          0,
+          42,
+          42
+        ],
+        [
+          42,
+          42,
+          216
+        ],
+        [
+          42,
+          216,
+          412
+        ]
+      ],
+      "determinant": -38808,
+      "trace": 454,
+      "coefficients": [
+        {
+          "alpha": [
+            8,
+            5,
+            0
+          ],
+          "coefficient": 0
+        },
+        {
+          "alpha": [
+            7,
+            6,
+            0
+          ],
+          "coefficient": 1
+        },
+        {
+          "alpha": [
+            7,
+            5,
+            1
+          ],
+          "coefficient": 6
+        },
+        {
+          "alpha": [
+            6,
+            7,
+            0
+          ],
+          "coefficient": 1
+        },
+        {
+          "alpha": [
+            6,
+            6,
+            1
+          ],
+          "coefficient": 36
+        },
+        {
+          "alpha": [
+            6,
+            5,
+            2
+          ],
+          "coefficient": 206
+        }
+      ],
+      "method": "direct enumeration of 12288 proper three-colour words; exact Hessian determinant and trace"
+    },
+    "sympy_version": "1.14.0"
+  }
+}

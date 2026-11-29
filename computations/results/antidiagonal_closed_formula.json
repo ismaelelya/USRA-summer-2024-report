@@ -1,0 +1,9 @@
+{
+  "python_version": "3.13.2",
+  "identity_and_bound_parameter_pairs": 14751,
+  "audit_domain": "2<=n<=150, 2<=m<=100",
+  "all_checks_pass": true,
+  "scope": "Algebra/constant audit; infinite ranges are justified in the proof.",
+  "finite_certificate": "antidiagonal_unimodality.json",
+  "program_sha256": "dbbed719439c28874e3c19ce6eab18a7cc84760cfa2b01e40f6a50044f0788c0"
+}

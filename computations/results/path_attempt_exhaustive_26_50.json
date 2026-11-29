@@ -1,0 +1,199 @@
+{
+  "created_utc": "2026-11-29T09:13:49.178972+00:00",
+  "python": "3.13.2",
+  "program_sha256": "25ca8bcc02693bccade7a4f1872daada132f5445163ee029a4b6f54c9659edbc",
+  "coefficient_program_sha256": "f6fe55dacc54f1e7545fa1f354f9bc972a1b1beaac0bef3d137f2c5425dd7a3c",
+  "elapsed_seconds": 297.46992233299534,
+  "mode": "exhaustive",
+  "result": {
+    "status": "no_failure",
+    "range_inclusive": [
+      26,
+      50
+    ],
+    "directions": 16435955,
+    "rows": [
+      {
+        "n": 26,
+        "supported_partitions": 2164,
+        "directions_up_to_symmetry": 16768,
+        "failures": 0,
+        "elapsed_seconds": 0.3157785000075819
+      },
+      {
+        "n": 27,
+        "supported_partitions": 2738,
+        "directions_up_to_symmetry": 21949,
+        "failures": 0,
+        "elapsed_seconds": 0.38953912499709986
+      },
+      {
+        "n": 28,
+        "supported_partitions": 3345,
+        "directions_up_to_symmetry": 27863,
+        "failures": 0,
+        "elapsed_seconds": 0.4327485000103479
+      },
+      {
+        "n": 29,
+        "supported_partitions": 4192,
+        "directions_up_to_symmetry": 36054,
+        "failures": 0,
+        "elapsed_seconds": 0.6370589159923838
+      },
+      {
+        "n": 30,
+        "supported_partitions": 5096,
+        "directions_up_to_symmetry": 45425,
+        "failures": 0,
+        "elapsed_seconds": 0.6273003329988569
+      },
+      {
+        "n": 31,
+        "supported_partitions": 6334,
+        "directions_up_to_symmetry": 58181,
+        "failures": 0,
+        "elapsed_seconds": 0.8004442910023499
+      },
+      {
+        "n": 32,
+        "supported_partitions": 7665,
+        "directions_up_to_symmetry": 72808,
+        "failures": 0,
+        "elapsed_seconds": 0.9991219579969766
+      },
+      {
+        "n": 33,
+        "supported_partitions": 9459,
+        "directions_up_to_symmetry": 92406,
+        "failures": 0,
+        "elapsed_seconds": 1.4264555409899913
+      },
+      {
+        "n": 34,
+        "supported_partitions": 11395,
+        "directions_up_to_symmetry": 114911,
+        "failures": 0,
+        "elapsed_seconds": 1.62007566599641
+      },
+      {
+        "n": 35,
+        "supported_partitions": 13968,
+        "directions_up_to_symmetry": 144652,
+        "failures": 0,
+        "elapsed_seconds": 2.2655106250022072
+      },
+      {
+        "n": 36,
+        "supported_partitions": 16765,
+        "directions_up_to_symmetry": 178847,
+        "failures": 0,
+        "elapsed_seconds": 3.0100583750027
+      },
+      {
+        "n": 37,
+        "supported_partitions": 20425,
+        "directions_up_to_symmetry": 223471,
+        "failures": 0,
+        "elapsed_seconds": 3.503148540999973
+      },
+      {
+        "n": 38,
+        "supported_partitions": 24418,
+        "directions_up_to_symmetry": 274820,
+        "failures": 0,
+        "elapsed_seconds": 4.555640874998062
+      },
+      {
+        "n": 39,
+        "supported_partitions": 29588,
+        "directions_up_to_symmetry": 341081,
+        "failures": 0,
+        "elapsed_seconds": 5.615546540997457
+      },
+      {
+        "n": 40,
+        "supported_partitions": 35251,
+        "directions_up_to_symmetry": 417374,
+        "failures": 0,
+        "elapsed_seconds": 6.409013750002487
+      },
+      {
+        "n": 41,
+        "supported_partitions": 42496,
+        "directions_up_to_symmetry": 514820,
+        "failures": 0,
+        "elapsed_seconds": 7.884745917006512
+      },
+      {
+        "n": 42,
+        "supported_partitions": 50460,
+        "directions_up_to_symmetry": 627050,
+        "failures": 0,
+        "elapsed_seconds": 10.724401542000123
+      },
+      {
+        "n": 43,
+        "supported_partitions": 60547,
+        "directions_up_to_symmetry": 769079,
+        "failures": 0,
+        "elapsed_seconds": 16.851769458997296
+      },
+      {
+        "n": 44,
+        "supported_partitions": 71669,
+        "directions_up_to_symmetry": 932680,
+        "failures": 0,
+        "elapsed_seconds": 16.605045541000436
+      },
+      {
+        "n": 45,
+        "supported_partitions": 85628,
+        "directions_up_to_symmetry": 1137970,
+        "failures": 0,
+        "elapsed_seconds": 28.649605375001556
+      },
+      {
+        "n": 46,
+        "supported_partitions": 101050,
+        "directions_up_to_symmetry": 1374416,
+        "failures": 0,
+        "elapsed_seconds": 26.890347791006207
+      },
+      {
+        "n": 47,
+        "supported_partitions": 120246,
+        "directions_up_to_symmetry": 1668840,
+        "failures": 0,
+        "elapsed_seconds": 29.295458292006515
+      },
+      {
+        "n": 48,
+        "supported_partitions": 141510,
+        "directions_up_to_symmetry": 2007874,
+        "failures": 0,
+        "elapsed_seconds": 33.14026245799323
+      },
+      {
+        "n": 49,
+        "supported_partitions": 167762,
+        "directions_up_to_symmetry": 2427052,
+        "failures": 0,
+        "elapsed_seconds": 42.335754291008925
+      },
+      {
+        "n": 50,
+        "supported_partitions": 196888,
+        "directions_up_to_symmetry": 2909564,
+        "failures": 0,
+        "elapsed_seconds": 52.40341687499313
+      }
+    ],
+    "omitted_cases": [
+      "equal indices give equality",
+      "a zero coordinate gives a negative shifted coordinate",
+      "max(alpha) > ceil(n/2) forces a zero factor on the right"
+    ],
+    "domain": "all partitions of each n, all distinct pairs of positive part values; equal values require two occurrences"
+  }
+}

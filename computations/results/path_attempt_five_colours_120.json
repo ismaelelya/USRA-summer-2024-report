@@ -1,0 +1,858 @@
+{
+  "created_utc": "2026-11-29T09:11:06.876532+00:00",
+  "python": "3.13.2",
+  "program_sha256": "9a9c529d215e56501a512ca8b9e0fedcce0b3fbf73012006a44d5fba7956e049",
+  "coefficient_audit_program_sha256": "f6fe55dacc54f1e7545fa1f354f9bc972a1b1beaac0bef3d137f2c5425dd7a3c",
+  "result": {
+    "status": "no_failure",
+    "colours": 5,
+    "max_n": 120,
+    "directions": 13621757,
+    "coefficient_cross_checks_against_inclusion_exclusion": 3490,
+    "cross_check_max_n": 30,
+    "coefficient_stream_sha256": "b2fc4f865f554523eb44b3ef18c1441a921754b6df5ce990522aa72078f7efb2",
+    "rows": [
+      {
+        "n": 1,
+        "supported_partitions": 1,
+        "directions_up_to_symmetry": 0,
+        "equalities": 0,
+        "elapsed_seconds": 2.7417001547291875e-05
+      },
+      {
+        "n": 2,
+        "supported_partitions": 1,
+        "directions_up_to_symmetry": 1,
+        "equalities": 0,
+        "elapsed_seconds": 2.141699951607734e-05
+      },
+      {
+        "n": 3,
+        "supported_partitions": 2,
+        "directions_up_to_symmetry": 2,
+        "equalities": 0,
+        "elapsed_seconds": 3.3249991247430444e-05
+      },
+      {
+        "n": 4,
+        "supported_partitions": 3,
+        "directions_up_to_symmetry": 4,
+        "equalities": 0,
+        "elapsed_seconds": 4.5791995944455266e-05
+      },
+      {
+        "n": 5,
+        "supported_partitions": 5,
+        "directions_up_to_symmetry": 8,
+        "equalities": 1,
+        "elapsed_seconds": 8.195899135898799e-05
+      },
+      {
+        "n": 6,
+        "supported_partitions": 6,
+        "directions_up_to_symmetry": 12,
+        "equalities": 0,
+        "elapsed_seconds": 0.0001041249925037846
+      },
+      {
+        "n": 7,
+        "supported_partitions": 9,
+        "directions_up_to_symmetry": 21,
+        "equalities": 2,
+        "elapsed_seconds": 0.00016754100215621293
+      },
+      {
+        "n": 8,
+        "supported_partitions": 11,
+        "directions_up_to_symmetry": 29,
+        "equalities": 0,
+        "elapsed_seconds": 0.00022012500267010182
+      },
+      {
+        "n": 9,
+        "supported_partitions": 16,
+        "directions_up_to_symmetry": 46,
+        "equalities": 5,
+        "elapsed_seconds": 0.00037287500163074583
+      },
+      {
+        "n": 10,
+        "supported_partitions": 18,
+        "directions_up_to_symmetry": 58,
+        "equalities": 0,
+        "elapsed_seconds": 0.0004335409903433174
+      },
+      {
+        "n": 11,
+        "supported_partitions": 25,
+        "directions_up_to_symmetry": 87,
+        "equalities": 8,
+        "elapsed_seconds": 0.0006971250113565475
+      },
+      {
+        "n": 12,
+        "supported_partitions": 29,
+        "directions_up_to_symmetry": 106,
+        "equalities": 0,
+        "elapsed_seconds": 0.0007609580061398447
+      },
+      {
+        "n": 13,
+        "supported_partitions": 39,
+        "directions_up_to_symmetry": 151,
+        "equalities": 14,
+        "elapsed_seconds": 0.0010938750056084245
+      },
+      {
+        "n": 14,
+        "supported_partitions": 43,
+        "directions_up_to_symmetry": 178,
+        "equalities": 0,
+        "elapsed_seconds": 0.0012776249932358041
+      },
+      {
+        "n": 15,
+        "supported_partitions": 57,
+        "directions_up_to_symmetry": 244,
+        "equalities": 20,
+        "elapsed_seconds": 0.002092791997711174
+      },
+      {
+        "n": 16,
+        "supported_partitions": 63,
+        "directions_up_to_symmetry": 282,
+        "equalities": 0,
+        "elapsed_seconds": 0.002194042011979036
+      },
+      {
+        "n": 17,
+        "supported_partitions": 81,
+        "directions_up_to_symmetry": 375,
+        "equalities": 30,
+        "elapsed_seconds": 0.0030076249968260527
+      },
+      {
+        "n": 18,
+        "supported_partitions": 88,
+        "directions_up_to_symmetry": 425,
+        "equalities": 0,
+        "elapsed_seconds": 0.0036254159931559116
+      },
+      {
+        "n": 19,
+        "supported_partitions": 111,
+        "directions_up_to_symmetry": 551,
+        "equalities": 40,
+        "elapsed_seconds": 0.004812291997950524
+      },
+      {
+        "n": 20,
+        "supported_partitions": 121,
+        "directions_up_to_symmetry": 618,
+        "equalities": 0,
+        "elapsed_seconds": 0.005750625001383014
+      },
+      {
+        "n": 21,
+        "supported_partitions": 150,
+        "directions_up_to_symmetry": 784,
+        "equalities": 55,
+        "elapsed_seconds": 0.0073822910053422675
+      },
+      {
+        "n": 22,
+        "supported_partitions": 161,
+        "directions_up_to_symmetry": 868,
+        "equalities": 0,
+        "elapsed_seconds": 0.008792166001512669
+      },
+      {
+        "n": 23,
+        "supported_partitions": 197,
+        "directions_up_to_symmetry": 1082,
+        "equalities": 70,
+        "elapsed_seconds": 0.011372292006853968
+      },
+      {
+        "n": 24,
+        "supported_partitions": 212,
+        "directions_up_to_symmetry": 1189,
+        "equalities": 0,
+        "elapsed_seconds": 0.013583124993601814
+      },
+      {
+        "n": 25,
+        "supported_partitions": 256,
+        "directions_up_to_symmetry": 1459,
+        "equalities": 91,
+        "elapsed_seconds": 0.01627454100525938
+      },
+      {
+        "n": 26,
+        "supported_partitions": 272,
+        "directions_up_to_symmetry": 1590,
+        "equalities": 0,
+        "elapsed_seconds": 0.018893958011176437
+      },
+      {
+        "n": 27,
+        "supported_partitions": 325,
+        "directions_up_to_symmetry": 1925,
+        "equalities": 112,
+        "elapsed_seconds": 0.023478417002479546
+      },
+      {
+        "n": 28,
+        "supported_partitions": 346,
+        "directions_up_to_symmetry": 2086,
+        "equalities": 0,
+        "elapsed_seconds": 0.029293832994881086
+      },
+      {
+        "n": 29,
+        "supported_partitions": 409,
+        "directions_up_to_symmetry": 2496,
+        "equalities": 140,
+        "elapsed_seconds": 0.03256412499467842
+      },
+      {
+        "n": 30,
+        "supported_partitions": 433,
+        "directions_up_to_symmetry": 2688,
+        "equalities": 0,
+        "elapsed_seconds": 0.03773729200474918
+      },
+      {
+        "n": 31,
+        "supported_partitions": 507,
+        "directions_up_to_symmetry": 3183,
+        "equalities": 168,
+        "elapsed_seconds": 0.010081832995638251
+      },
+      {
+        "n": 32,
+        "supported_partitions": 536,
+        "directions_up_to_symmetry": 3414,
+        "equalities": 0,
+        "elapsed_seconds": 0.010943667002720758
+      },
+      {
+        "n": 33,
+        "supported_partitions": 623,
+        "directions_up_to_symmetry": 4005,
+        "equalities": 204,
+        "elapsed_seconds": 0.013021541992202401
+      },
+      {
+        "n": 34,
+        "supported_partitions": 655,
+        "directions_up_to_symmetry": 4275,
+        "equalities": 0,
+        "elapsed_seconds": 0.014072499994654208
+      },
+      {
+        "n": 35,
+        "supported_partitions": 756,
+        "directions_up_to_symmetry": 4974,
+        "equalities": 240,
+        "elapsed_seconds": 0.015551834003417753
+      },
+      {
+        "n": 36,
+        "supported_partitions": 795,
+        "directions_up_to_symmetry": 5292,
+        "equalities": 0,
+        "elapsed_seconds": 0.016902749994187616
+      },
+      {
+        "n": 37,
+        "supported_partitions": 911,
+        "directions_up_to_symmetry": 6111,
+        "equalities": 285,
+        "elapsed_seconds": 0.019575667000026442
+      },
+      {
+        "n": 38,
+        "supported_partitions": 954,
+        "directions_up_to_symmetry": 6478,
+        "equalities": 0,
+        "elapsed_seconds": 0.019976791998487897
+      },
+      {
+        "n": 39,
+        "supported_partitions": 1087,
+        "directions_up_to_symmetry": 7430,
+        "equalities": 330,
+        "elapsed_seconds": 0.02341333299409598
+      },
+      {
+        "n": 40,
+        "supported_partitions": 1138,
+        "directions_up_to_symmetry": 7855,
+        "equalities": 0,
+        "elapsed_seconds": 0.024302541991346516
+      },
+      {
+        "n": 41,
+        "supported_partitions": 1289,
+        "directions_up_to_symmetry": 8954,
+        "equalities": 385,
+        "elapsed_seconds": 0.027723457998945378
+      },
+      {
+        "n": 42,
+        "supported_partitions": 1345,
+        "directions_up_to_symmetry": 9438,
+        "equalities": 0,
+        "elapsed_seconds": 0.029013374994974583
+      },
+      {
+        "n": 43,
+        "supported_partitions": 1516,
+        "directions_up_to_symmetry": 10698,
+        "equalities": 440,
+        "elapsed_seconds": 0.03246562500135042
+      },
+      {
+        "n": 44,
+        "supported_partitions": 1581,
+        "directions_up_to_symmetry": 11252,
+        "equalities": 0,
+        "elapsed_seconds": 0.034616583012393676
+      },
+      {
+        "n": 45,
+        "supported_partitions": 1774,
+        "directions_up_to_symmetry": 12688,
+        "equalities": 506,
+        "elapsed_seconds": 0.038331415998982266
+      },
+      {
+        "n": 46,
+        "supported_partitions": 1845,
+        "directions_up_to_symmetry": 13312,
+        "equalities": 0,
+        "elapsed_seconds": 0.040348374997847714
+      },
+      {
+        "n": 47,
+        "supported_partitions": 2061,
+        "directions_up_to_symmetry": 14940,
+        "equalities": 572,
+        "elapsed_seconds": 0.04630683398863766
+      },
+      {
+        "n": 48,
+        "supported_partitions": 2143,
+        "directions_up_to_symmetry": 15646,
+        "equalities": 0,
+        "elapsed_seconds": 0.04713187499146443
+      },
+      {
+        "n": 49,
+        "supported_partitions": 2384,
+        "directions_up_to_symmetry": 17482,
+        "equalities": 650,
+        "elapsed_seconds": 0.052611208011512645
+      },
+      {
+        "n": 50,
+        "supported_partitions": 2473,
+        "directions_up_to_symmetry": 18271,
+        "equalities": 0,
+        "elapsed_seconds": 0.05514145801134873
+      },
+      {
+        "n": 51,
+        "supported_partitions": 2741,
+        "directions_up_to_symmetry": 20332,
+        "equalities": 728,
+        "elapsed_seconds": 0.061989709007320926
+      },
+      {
+        "n": 52,
+        "supported_partitions": 2842,
+        "directions_up_to_symmetry": 21216,
+        "equalities": 0,
+        "elapsed_seconds": 0.06385779200354591
+      },
+      {
+        "n": 53,
+        "supported_partitions": 3139,
+        "directions_up_to_symmetry": 23520,
+        "equalities": 819,
+        "elapsed_seconds": 0.07089433399960399
+      },
+      {
+        "n": 54,
+        "supported_partitions": 3249,
+        "directions_up_to_symmetry": 24500,
+        "equalities": 0,
+        "elapsed_seconds": 0.07512654199672397
+      },
+      {
+        "n": 55,
+        "supported_partitions": 3577,
+        "directions_up_to_symmetry": 27065,
+        "equalities": 910,
+        "elapsed_seconds": 0.08255137500236742
+      },
+      {
+        "n": 56,
+        "supported_partitions": 3700,
+        "directions_up_to_symmetry": 28155,
+        "equalities": 0,
+        "elapsed_seconds": 0.08418254200660158
+      },
+      {
+        "n": 57,
+        "supported_partitions": 4061,
+        "directions_up_to_symmetry": 31000,
+        "equalities": 1015,
+        "elapsed_seconds": 0.09308833300019614
+      },
+      {
+        "n": 58,
+        "supported_partitions": 4194,
+        "directions_up_to_symmetry": 32200,
+        "equalities": 0,
+        "elapsed_seconds": 0.09464529099932406
+      },
+      {
+        "n": 59,
+        "supported_partitions": 4590,
+        "directions_up_to_symmetry": 35345,
+        "equalities": 1120,
+        "elapsed_seconds": 0.10448995800106786
+      },
+      {
+        "n": 60,
+        "supported_partitions": 4739,
+        "directions_up_to_symmetry": 36670,
+        "equalities": 0,
+        "elapsed_seconds": 0.10973229199589696
+      },
+      {
+        "n": 61,
+        "supported_partitions": 5172,
+        "directions_up_to_symmetry": 40135,
+        "equalities": 1240,
+        "elapsed_seconds": 0.134856332995696
+      },
+      {
+        "n": 62,
+        "supported_partitions": 5332,
+        "directions_up_to_symmetry": 41586,
+        "equalities": 0,
+        "elapsed_seconds": 0.12439529200491961
+      },
+      {
+        "n": 63,
+        "supported_partitions": 5805,
+        "directions_up_to_symmetry": 45392,
+        "equalities": 1360,
+        "elapsed_seconds": 0.14012337499298155
+      },
+      {
+        "n": 64,
+        "supported_partitions": 5982,
+        "directions_up_to_symmetry": 46984,
+        "equalities": 0,
+        "elapsed_seconds": 0.14002154099580366
+      },
+      {
+        "n": 65,
+        "supported_partitions": 6497,
+        "directions_up_to_symmetry": 51153,
+        "equalities": 1496,
+        "elapsed_seconds": 0.5924350830027834
+      },
+      {
+        "n": 66,
+        "supported_partitions": 6687,
+        "directions_up_to_symmetry": 52887,
+        "equalities": 0,
+        "elapsed_seconds": 3.24855174998811
+      },
+      {
+        "n": 67,
+        "supported_partitions": 7246,
+        "directions_up_to_symmetry": 57441,
+        "equalities": 1632,
+        "elapsed_seconds": 0.8093274999991991
+      },
+      {
+        "n": 68,
+        "supported_partitions": 7455,
+        "directions_up_to_symmetry": 59334,
+        "equalities": 0,
+        "elapsed_seconds": 0.1979658339987509
+      },
+      {
+        "n": 69,
+        "supported_partitions": 8061,
+        "directions_up_to_symmetry": 64296,
+        "equalities": 1785,
+        "elapsed_seconds": 0.2465098330139881
+      },
+      {
+        "n": 70,
+        "supported_partitions": 8285,
+        "directions_up_to_symmetry": 66348,
+        "equalities": 0,
+        "elapsed_seconds": 0.2524956669949461
+      },
+      {
+        "n": 71,
+        "supported_partitions": 8940,
+        "directions_up_to_symmetry": 71742,
+        "equalities": 1938,
+        "elapsed_seconds": 0.3290254589956021
+      },
+      {
+        "n": 72,
+        "supported_partitions": 9185,
+        "directions_up_to_symmetry": 73971,
+        "equalities": 0,
+        "elapsed_seconds": 0.42533195798750967
+      },
+      {
+        "n": 73,
+        "supported_partitions": 9892,
+        "directions_up_to_symmetry": 79821,
+        "equalities": 2109,
+        "elapsed_seconds": 0.6642309999879217
+      },
+      {
+        "n": 74,
+        "supported_partitions": 10153,
+        "directions_up_to_symmetry": 82228,
+        "equalities": 0,
+        "elapsed_seconds": 0.42507166699215304
+      },
+      {
+        "n": 75,
+        "supported_partitions": 10915,
+        "directions_up_to_symmetry": 88559,
+        "equalities": 2280,
+        "elapsed_seconds": 0.5522242500010179
+      },
+      {
+        "n": 76,
+        "supported_partitions": 11199,
+        "directions_up_to_symmetry": 91162,
+        "equalities": 0,
+        "elapsed_seconds": 0.31142112499219365
+      },
+      {
+        "n": 77,
+        "supported_partitions": 12018,
+        "directions_up_to_symmetry": 98000,
+        "equalities": 2470,
+        "elapsed_seconds": 0.33450208300200757
+      },
+      {
+        "n": 78,
+        "supported_partitions": 12321,
+        "directions_up_to_symmetry": 100800,
+        "equalities": 0,
+        "elapsed_seconds": 0.324594874997274
+      },
+      {
+        "n": 79,
+        "supported_partitions": 13200,
+        "directions_up_to_symmetry": 108171,
+        "equalities": 2660,
+        "elapsed_seconds": 0.40053283399902284
+      },
+      {
+        "n": 80,
+        "supported_partitions": 13528,
+        "directions_up_to_symmetry": 111188,
+        "equalities": 0,
+        "elapsed_seconds": 0.3623592919902876
+      },
+      {
+        "n": 81,
+        "supported_partitions": 14470,
+        "directions_up_to_symmetry": 119119,
+        "equalities": 2870,
+        "elapsed_seconds": 0.37158195799565874
+      },
+      {
+        "n": 82,
+        "supported_partitions": 14818,
+        "directions_up_to_symmetry": 122353,
+        "equalities": 0,
+        "elapsed_seconds": 0.3617038749944186
+      },
+      {
+        "n": 83,
+        "supported_partitions": 15826,
+        "directions_up_to_symmetry": 130872,
+        "equalities": 3080,
+        "elapsed_seconds": 0.5174094999965746
+      },
+      {
+        "n": 84,
+        "supported_partitions": 16202,
+        "directions_up_to_symmetry": 134344,
+        "equalities": 0,
+        "elapsed_seconds": 0.4532885829976294
+      },
+      {
+        "n": 85,
+        "supported_partitions": 17279,
+        "directions_up_to_symmetry": 143479,
+        "equalities": 3311,
+        "elapsed_seconds": 0.4758889160002582
+      },
+      {
+        "n": 86,
+        "supported_partitions": 17677,
+        "directions_up_to_symmetry": 147190,
+        "equalities": 0,
+        "elapsed_seconds": 0.4694435420096852
+      },
+      {
+        "n": 87,
+        "supported_partitions": 18826,
+        "directions_up_to_symmetry": 156970,
+        "equalities": 3542,
+        "elapsed_seconds": 0.47482904099160805
+      },
+      {
+        "n": 88,
+        "supported_partitions": 19254,
+        "directions_up_to_symmetry": 160941,
+        "equalities": 0,
+        "elapsed_seconds": 0.46299829200142995
+      },
+      {
+        "n": 89,
+        "supported_partitions": 20478,
+        "directions_up_to_symmetry": 171396,
+        "equalities": 3795,
+        "elapsed_seconds": 0.48008108300564345
+      },
+      {
+        "n": 90,
+        "supported_partitions": 20931,
+        "directions_up_to_symmetry": 175628,
+        "equalities": 0,
+        "elapsed_seconds": 0.4965569170017261
+      },
+      {
+        "n": 91,
+        "supported_partitions": 22233,
+        "directions_up_to_symmetry": 186788,
+        "equalities": 4048,
+        "elapsed_seconds": 0.7446239159908146
+      },
+      {
+        "n": 92,
+        "supported_partitions": 22718,
+        "directions_up_to_symmetry": 191304,
+        "equalities": 0,
+        "elapsed_seconds": 1.371308041998418
+      },
+      {
+        "n": 93,
+        "supported_partitions": 24102,
+        "directions_up_to_symmetry": 203200,
+        "equalities": 4324,
+        "elapsed_seconds": 0.7817582920106361
+      },
+      {
+        "n": 94,
+        "supported_partitions": 24614,
+        "directions_up_to_symmetry": 208000,
+        "equalities": 0,
+        "elapsed_seconds": 0.7947429579944583
+      },
+      {
+        "n": 95,
+        "supported_partitions": 26083,
+        "directions_up_to_symmetry": 220664,
+        "equalities": 4600,
+        "elapsed_seconds": 0.716844292008318
+      },
+      {
+        "n": 96,
+        "supported_partitions": 26630,
+        "directions_up_to_symmetry": 225772,
+        "equalities": 0,
+        "elapsed_seconds": 0.7588679999898886
+      },
+      {
+        "n": 97,
+        "supported_partitions": 28187,
+        "directions_up_to_symmetry": 239236,
+        "equalities": 4900,
+        "elapsed_seconds": 0.6767691669956548
+      },
+      {
+        "n": 98,
+        "supported_partitions": 28763,
+        "directions_up_to_symmetry": 244653,
+        "equalities": 0,
+        "elapsed_seconds": 0.6922415830049431
+      },
+      {
+        "n": 99,
+        "supported_partitions": 30412,
+        "directions_up_to_symmetry": 258950,
+        "equalities": 5200,
+        "elapsed_seconds": 0.715284290999989
+      },
+      {
+        "n": 100,
+        "supported_partitions": 31026,
+        "directions_up_to_symmetry": 264700,
+        "equalities": 0,
+        "elapsed_seconds": 0.7275369170092745
+      },
+      {
+        "n": 101,
+        "supported_partitions": 32770,
+        "directions_up_to_symmetry": 279864,
+        "equalities": 5525,
+        "elapsed_seconds": 0.7884692920051748
+      },
+      {
+        "n": 102,
+        "supported_partitions": 33416,
+        "directions_up_to_symmetry": 285948,
+        "equalities": 0,
+        "elapsed_seconds": 0.8094348330050707
+      },
+      {
+        "n": 103,
+        "supported_partitions": 35259,
+        "directions_up_to_symmetry": 302013,
+        "equalities": 5850,
+        "elapsed_seconds": 0.9222451249952428
+      },
+      {
+        "n": 104,
+        "supported_partitions": 35945,
+        "directions_up_to_symmetry": 308457,
+        "equalities": 0,
+        "elapsed_seconds": 0.8616453750000801
+      },
+      {
+        "n": 105,
+        "supported_partitions": 37891,
+        "directions_up_to_symmetry": 325458,
+        "equalities": 6201,
+        "elapsed_seconds": 0.89303579099942
+      },
+      {
+        "n": 106,
+        "supported_partitions": 38611,
+        "directions_up_to_symmetry": 332262,
+        "equalities": 0,
+        "elapsed_seconds": 0.9303514579951297
+      },
+      {
+        "n": 107,
+        "supported_partitions": 40663,
+        "directions_up_to_symmetry": 350235,
+        "equalities": 6552,
+        "elapsed_seconds": 0.9710937079944415
+      },
+      {
+        "n": 108,
+        "supported_partitions": 41427,
+        "directions_up_to_symmetry": 357426,
+        "equalities": 0,
+        "elapsed_seconds": 1.211452832998475
+      },
+      {
+        "n": 109,
+        "supported_partitions": 43589,
+        "directions_up_to_symmetry": 376407,
+        "equalities": 6930,
+        "elapsed_seconds": 1.4344467500050087
+      },
+      {
+        "n": 110,
+        "supported_partitions": 44390,
+        "directions_up_to_symmetry": 383986,
+        "equalities": 0,
+        "elapsed_seconds": 1.2318770419951761
+      },
+      {
+        "n": 111,
+        "supported_partitions": 46666,
+        "directions_up_to_symmetry": 404012,
+        "equalities": 7308,
+        "elapsed_seconds": 1.3337386250059353
+      },
+      {
+        "n": 112,
+        "supported_partitions": 47513,
+        "directions_up_to_symmetry": 412006,
+        "equalities": 0,
+        "elapsed_seconds": 1.2465532500064
+      },
+      {
+        "n": 113,
+        "supported_partitions": 49907,
+        "directions_up_to_symmetry": 433115,
+        "equalities": 7714,
+        "elapsed_seconds": 1.3959281249990454
+      },
+      {
+        "n": 114,
+        "supported_partitions": 50794,
+        "directions_up_to_symmetry": 441525,
+        "equalities": 0,
+        "elapsed_seconds": 1.5463880419993075
+      },
+      {
+        "n": 115,
+        "supported_partitions": 53310,
+        "directions_up_to_symmetry": 463755,
+        "equalities": 8120,
+        "elapsed_seconds": 2.1651063750032336
+      },
+      {
+        "n": 116,
+        "supported_partitions": 54246,
+        "directions_up_to_symmetry": 472610,
+        "equalities": 0,
+        "elapsed_seconds": 1.3982042919960804
+      },
+      {
+        "n": 117,
+        "supported_partitions": 56888,
+        "directions_up_to_symmetry": 496000,
+        "equalities": 8555,
+        "elapsed_seconds": 1.2821636670123553
+      },
+      {
+        "n": 118,
+        "supported_partitions": 57867,
+        "directions_up_to_symmetry": 505300,
+        "equalities": 0,
+        "elapsed_seconds": 1.354112458997406
+      },
+      {
+        "n": 119,
+        "supported_partitions": 60639,
+        "directions_up_to_symmetry": 529890,
+        "equalities": 8990,
+        "elapsed_seconds": 1.4887416669953382
+      },
+      {
+        "n": 120,
+        "supported_partitions": 61671,
+        "directions_up_to_symmetry": 539665,
+        "equalities": 0,
+        "elapsed_seconds": 1.4160357090004254
+      }
+    ],
+    "elapsed_seconds": 48.912623790994985
+  }
+}

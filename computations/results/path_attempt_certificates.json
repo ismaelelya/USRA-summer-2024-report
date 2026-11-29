@@ -1,0 +1,247 @@
+{
+  "created_utc": "2026-11-29T09:09:11.171699+00:00",
+  "python": "3.13.2",
+  "sympy": "1.14.0",
+  "program_sha256": "3d87b8becad552a69cbdfed0b899a5cec58072e0fb12c4652d98d1dbf2a93ad6",
+  "audit_program_sha256": "f6fe55dacc54f1e7545fa1f354f9bc972a1b1beaac0bef3d137f2c5425dd7a3c",
+  "two_gap_formula": {
+    "B_range_inclusive": [
+      2,
+      30
+    ],
+    "rows": [
+      {
+        "B": 2,
+        "coefficient_identities_checked": 6
+      },
+      {
+        "B": 3,
+        "coefficient_identities_checked": 9
+      },
+      {
+        "B": 4,
+        "coefficient_identities_checked": 15
+      },
+      {
+        "B": 5,
+        "coefficient_identities_checked": 21
+      },
+      {
+        "B": 6,
+        "coefficient_identities_checked": 33
+      },
+      {
+        "B": 7,
+        "coefficient_identities_checked": 45
+      },
+      {
+        "B": 8,
+        "coefficient_identities_checked": 66
+      },
+      {
+        "B": 9,
+        "coefficient_identities_checked": 90
+      },
+      {
+        "B": 10,
+        "coefficient_identities_checked": 126
+      },
+      {
+        "B": 11,
+        "coefficient_identities_checked": 168
+      },
+      {
+        "B": 12,
+        "coefficient_identities_checked": 231
+      },
+      {
+        "B": 13,
+        "coefficient_identities_checked": 303
+      },
+      {
+        "B": 14,
+        "coefficient_identities_checked": 405
+      },
+      {
+        "B": 15,
+        "coefficient_identities_checked": 528
+      },
+      {
+        "B": 16,
+        "coefficient_identities_checked": 693
+      },
+      {
+        "B": 17,
+        "coefficient_identities_checked": 891
+      },
+      {
+        "B": 18,
+        "coefficient_identities_checked": 1155
+      },
+      {
+        "B": 19,
+        "coefficient_identities_checked": 1470
+      },
+      {
+        "B": 20,
+        "coefficient_identities_checked": 1881
+      },
+      {
+        "B": 21,
+        "coefficient_identities_checked": 2376
+      },
+      {
+        "B": 22,
+        "coefficient_identities_checked": 3006
+      },
+      {
+        "B": 23,
+        "coefficient_identities_checked": 3765
+      },
+      {
+        "B": 24,
+        "coefficient_identities_checked": 4725
+      },
+      {
+        "B": 25,
+        "coefficient_identities_checked": 5874
+      },
+      {
+        "B": 26,
+        "coefficient_identities_checked": 7308
+      },
+      {
+        "B": 27,
+        "coefficient_identities_checked": 9030
+      },
+      {
+        "B": 28,
+        "coefficient_identities_checked": 11154
+      },
+      {
+        "B": 29,
+        "coefficient_identities_checked": 13695
+      },
+      {
+        "B": 30,
+        "coefficient_identities_checked": 16812
+      }
+    ],
+    "coefficient_identities_checked": 85881,
+    "D_decomposition_symbolically_checked": true,
+    "logarithmic_second_derivative_identity_checked": true
+  },
+  "stability_obstruction": {
+    "primitive_Sturm_chain": [
+      {
+        "degree": 7,
+        "coefficients_descending": [
+          96,
+          224,
+          -631,
+          -1173,
+          1588,
+          1512,
+          -1404,
+          -108
+        ],
+        "leading_sign": 1
+      },
+      {
+        "degree": 6,
+        "coefficients_descending": [
+          672,
+          1344,
+          -3155,
+          -4692,
+          4764,
+          3024,
+          -1404
+        ],
+        "leading_sign": 1
+      },
+      {
+        "degree": 5,
+        "coefficients_descending": [
+          2565,
+          3701,
+          -11874,
+          -8958,
+          14148,
+          432
+        ],
+        "leading_sign": 1
+      },
+      {
+        "degree": 4,
+        "coefficients_descending": [
+          1281501481,
+          1342179516,
+          -5186354388,
+          -1854930672,
+          3217358772
+        ],
+        "leading_sign": 1
+      },
+      {
+        "degree": 3,
+        "coefficients_descending": [
+          45568183524083,
+          20312500778307,
+          -163616268187224,
+          37711644583806
+        ],
+        "leading_sign": 1
+      },
+      {
+        "degree": 2,
+        "coefficients_descending": [
+          391405069316876429,
+          62113394441505654,
+          -1087108263264419874
+        ],
+        "leading_sign": 1
+      },
+      {
+        "degree": 1,
+        "coefficients_descending": [
+          9164634978342533,
+          -17342346152906997
+        ],
+        "leading_sign": 1
+      },
+      {
+        "degree": 0,
+        "coefficients_descending": [
+          -1
+        ],
+        "leading_sign": -1
+      }
+    ],
+    "signs_at_negative_infinity": [
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      -1
+    ],
+    "signs_at_positive_infinity": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1
+    ],
+    "variations": [
+      6,
+      1
+    ],
+    "number_of_real_roots": 5
+  }
+}

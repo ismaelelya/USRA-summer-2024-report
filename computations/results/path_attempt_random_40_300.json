@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-29T09:10:59.910750+00:00",
+  "python": "3.13.2",
+  "program_sha256": "25ca8bcc02693bccade7a4f1872daada132f5445163ee029a4b6f54c9659edbc",
+  "coefficient_program_sha256": "f6fe55dacc54f1e7545fa1f354f9bc972a1b1beaac0bef3d137f2c5425dd7a3c",
+  "elapsed_seconds": 128.19891054199252,
+  "mode": "random",
+  "result": {
+    "status": "no_failure",
+    "trials": 10000,
+    "checked": 8984,
+    "seed": 224224,
+    "n_range_inclusive": [
+      40,
+      300
+    ],
+    "sampling": "n uniform, m uniform from 3 to min(20,n), a positive composition from uniform cutpoints then sorted, reject unsupported centres, one random ordered pair of distinct indices"
+  }
+}
