@@ -1227,19 +1227,32 @@ remaining coordinates of $\beta$. Since $B$ and the fixed class
 size are constant, $d_{(B-1,\beta)}$ is a positive constant times
 $R(\beta)$ by~\eqref{eq:path-two-gap-formula}.
 
-Write $H=|\eta|$, $E_j=e_j(\eta)$, and
-$L=B^2-u^2-\sum_i\eta_i^2=2uH+2E_2$. Set $p=xy$.
-Using $x^2+y^2=u^2-2p$ and $x^3+y^3=u^3-3up$, we have
+Start with the split $(u,0)$ and write $T=R(u,0,\eta)$ for its value.
+For a split $(x,y)$ with product $p=xy$, we have $x^2+y^2=u^2-2p$
+and $x^3+y^3=u^3-3up$. Thus $S_2$ decreases by $2p$ and $S_3$ by
+$3up$ from their values at $(u,0,\eta)$. Write
+$L=B^2-u^2-\sum_i\eta_i^2$ for the starting value of $B^2-S_2$.
+Substituting these changes into~\eqref{eq:path-two-gap-formula} gives
 \[
- R(x,y,\eta)=\mathcal R(p)=4p^2+Kp+T,\qquad
- K=4L+6u-8,\qquad T=R(u,0,\eta).
+ R(x,y,\eta)=\mathcal R(p)
+ =T+\bigl((L+2p)^2-L^2\bigr)+6up-8p
+ =T+(4L+6u-8)p+4p^2.
 \]
-Since $u\geq2$, we have $K>0$. Also $T>0$: each word in
+Call the coefficient of $p$ in this quadratic $K=4L+6u-8$.
+Since $B=u+|\eta|$, we have $L\geq0$. Also $u\geq2$, so $K>0$.
+We have $T>0$ because each word in
 \eqref{eq:path-gap} has $q(w)\leq B-1$, so for two unfilled gaps its
 contribution is positive.
 
-We need $K^2-8T\geq0$. Substituting $B=u+H$ and
-$\sum_i\eta_i^2=H^2-2E_2$, $\sum_i\eta_i^3=H^3-3HE_2+3E_3$ yields
+For $p\geq0$, $\mathcal R(p)>0$ and $\mathcal R'(p)=8p+K>0$, so
+$\log\mathcal R(p)$ is increasing. Its second derivative is
+\[
+ \frac{8T-K^2-8Kp-32p^2}{\mathcal R(p)^2}.
+\]
+Thus $K^2-8T\geq0$ suffices for concavity on $p\geq0$.
+Write $H=|\eta|$ and $E_j=e_j(\eta)$. Substituting $B=u+H$,
+$L=2uH+2E_2$, $\sum_i\eta_i^2=H^2-2E_2$, and
+$\sum_i\eta_i^3=H^3-3HE_2+3E_3$ yields
 \begin{align}
  K^2-8T
  ={}&16H^2(2u^2-3u-1)+16H(3u^2-6u+1)
@@ -1252,15 +1265,25 @@ the first three terms sum to $16(H^2+H-1)>0$, and the other terms
 are nonnegative. If $u=2$ and $H=0$, then $x=y=1$ and
 Theorem~\ref{thm:path-balanced} already applies.
 
-For $p\geq0$ the derivative of $\log\mathcal R(p)$ is positive,
-and its second derivative is
+In the remaining cases, write $p(s)=s(u-s)$. The two opposite
+transfers change $(x,y)$ to $(x-1,y+1)$ and $(x+1,y-1)$, so the
+three products are $p(x-1)$, $p(x)$, and $p(x+1)$. Since $x,y\geq1$,
+all three arguments lie in $[0,u]$. The map $p(s)$ is concave, so
+$p(x)\geq (p(x-1)+p(x+1))/2$. Monotonicity and then concavity of
+$\log\mathcal R$ give
 \[
- \frac{8T-K^2-8Kp-32p^2}{\mathcal R(p)^2}\leq0.
+ \log\mathcal R(p(x))
+ \geq \log\mathcal R\!\left(\frac{p(x-1)+p(x+1)}{2}\right)
+ \geq \frac{\log\mathcal R(p(x-1))+\log\mathcal R(p(x+1))}{2}.
 \]
-The map $x\mapsto x(u-x)$ is concave on $[0,u]$. Composing it with
-the increasing concave function $\log\mathcal R$ gives a concave
-function on this interval. The midpoint comparison at $x-1,x,x+1$
-is the desired inequality for $R$, and therefore for $d$.
+Doubling and exponentiating gives
+\[
+ R(x,y,\eta)^2\geq R(x-1,y+1,\eta)\,R(x+1,y-1,\eta).
+\]
+Each normalized coefficient is the same positive multiple of its
+corresponding $R$-value because the fixed class size and $B$ are the
+same for all three splits. Multiplying both sides by the square of
+that factor gives the desired inequality for $d$.
 \end{proof}
 
 \subsubsection{Two stronger polynomial properties.}
